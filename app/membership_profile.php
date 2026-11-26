@@ -12,6 +12,18 @@
 	}
 
 	$mi = getMemberInfo();
+    if (habita_profile()) {
+        if ($_SERVER['REQUEST_METHOD']==='GET') { header('Location: habita-account.php'); exit; }
+        if ($_SERVER['REQUEST_METHOD']!=='POST' || !csrf_token(true)) { http_response_code(403); exit('Sua sessão expirou. Atualize a página.'); }
+        try {
+            if (Request::val('action')==='saveProfile') habita_save_account_profile($_POST);
+            elseif (Request::val('action')==='changePassword') habita_change_password($_POST);
+            else throw new InvalidArgumentException('Operação inválida.');
+        } catch (Throwable $e) { http_response_code(422); echo habita_e($e->getMessage()); }
+        exit;
+    }
+
+
 
 	/* save profile */
 	if(Request::val('action') == 'saveProfile') {
@@ -75,7 +87,7 @@
 			<?php
 			exit;
 		}
-		if(strlen($newPassword) < 4) {
+		if(strlen($newPassword) < (habita_profile() ? 8 : 4) || strlen($newPassword)>200) {
 			@header('HTTP/1.0 400 Bad Request');
 			echo "{$Translation['error:']} {$Translation['password invalid']}";
 			?>

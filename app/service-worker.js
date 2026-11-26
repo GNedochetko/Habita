@@ -1,11 +1,14 @@
 // service-worker.js
 
 // The cache version/name (update this to invalidate old caches)
-const CACHE_NAME = 'appgini-cache-v20260713190152'; // vYYYYMMDDHHMMSS
+const CACHE_NAME = 'habita-cache-v4'; // Invalidate assets and any previously cached private photos.
 
 // List of URLs/pages to cache for offline use
 const urlsToCache = [
 	'common.js',
+	'habita/assets/habita.css',
+	'habita/assets/habita.js',
+	'habita/assets/mark.svg',
 	'dynamic.css',
 	'loading.gif',
 	'manifest.json.php',
@@ -177,7 +180,10 @@ self.addEventListener('fetch', (event) => {
 		return;
 	}
 
-	// 2) Static assets: cache-first, do not cache opaque responses
+	// Account-bound media and PHP responses always go to the server for authorization.
+	if (/\/images\//i.test(decodeURIComponent(url.pathname)) || /\.php(?:\/|$)/i.test(url.pathname)) return;
+
+	// 2) Public static assets: cache-first, do not cache opaque responses
 	const isStatic = ['script', 'style', 'image', 'font'].includes(dest);
 	if (isStatic) {
 		event.respondWith((async () => {

@@ -30,11 +30,11 @@
 	</script>
 
 <?php if($advanced_search_mode){ ?>
-	<button class="btn btn-lg btn-success pull-right search_mode" id="simple_search_mode" type="submit" name="Filter_x" value="1">Switch to simple search mode</button>
+	<button class="btn btn-lg btn-success pull-right search_mode" id="simple_search_mode" type="submit" name="Filter_x" value="1">Usar pesquisa simples</button>
 	<script>
 		$j(function() {
 			$j('#simple_search_mode').click(function() {
-				if(!confirm('If you switch to simple search mode, any filters defined here will be lost! Do you still which to proceed?')) return false;
+				if(!confirm('Ao mudar para a pesquisa simples, os filtros atuais serão descartados. Deseja continuar?')) return false;
 				$j('.clear_filter').click();
 			})		
 		})
@@ -43,7 +43,7 @@
 	
 <?php }else{ ?>
 
-	<button class="btn btn-lg btn-default pull-right search_mode" type="submit" name="Filter_x" value="1">Switch to advanced search mode</button>
+	<button class="btn btn-lg btn-default pull-right search_mode" type="submit" name="Filter_x" value="1">Usar pesquisa avançada</button>
 			
 			<!-- load bootstrap datetime-picker -->
 			<link rel="stylesheet" href="resources/bootstrap-datetimepicker/bootstrap-datetimepicker.css">
@@ -53,7 +53,7 @@
 			
 			<div class="page-header"><h1>
 				<a href="applications_leases_view.php" style="text-decoration: none; color: inherit;">
-					<img src="resources/table_icons/curriculum_vitae.png"> 					Applications/Leases Filters</a>
+					<img src="resources/table_icons/curriculum_vitae.png"> 					Filtros de propostas e contratos</a>
 			</h1></div>
 
 				
@@ -319,8 +319,8 @@
 			
 	<div class="row vspacer-lg" style="border-bottom: dotted 2px #DDD;" >
 		
-		<div class="hidden-xs hidden-sm col-md-3 vspacer-lg text-right"><label for="">Lease period from</label></div>
-		<div class="hidden-md hidden-lg col-xs-12 vspacer-lg"><label for="">Lease period from</label></div>
+		<div class="hidden-xs hidden-sm col-md-3 vspacer-lg text-right"><label for="">Início do contrato</label></div>
+		<div class="hidden-md hidden-lg col-xs-12 vspacer-lg"><label for="">Início do contrato</label></div>
 		
 		
 		<div class="col-xs-3 col-md-1 vspacer-lg text-center">Between</div>
@@ -333,7 +333,7 @@
 			<input type="text"  class="form-control" id="from-date_8"  name="FilterValue[5]" value="<?php echo htmlspecialchars($FilterValue[5]); ?>" size="10">
 		</div>
 
-				<div class="col-xs-3 col-md-1 text-center vspacer-lg"> and </div>
+				<div class="col-xs-3 col-md-1 text-center vspacer-lg"> e </div>
 		
 		<input type="hidden" name="FilterAnd[6]" value="and">
 		<input type="hidden" name="FilterField[6]" value="8">  
@@ -370,8 +370,8 @@
 			
 	<div class="row vspacer-lg" style="border-bottom: dotted 2px #DDD;" >
 		
-		<div class="hidden-xs hidden-sm col-md-3 vspacer-lg text-right"><label for="">to</label></div>
-		<div class="hidden-md hidden-lg col-xs-12 vspacer-lg"><label for="">to</label></div>
+		<div class="hidden-xs hidden-sm col-md-3 vspacer-lg text-right"><label for="">Término</label></div>
+		<div class="hidden-md hidden-lg col-xs-12 vspacer-lg"><label for="">Término</label></div>
 		
 		
 		<div class="col-xs-3 col-md-1 vspacer-lg text-center">Between</div>
@@ -384,7 +384,7 @@
 			<input type="text"  class="form-control" id="from-date_9"  name="FilterValue[7]" value="<?php echo htmlspecialchars($FilterValue[7]); ?>" size="10">
 		</div>
 
-				<div class="col-xs-3 col-md-1 text-center vspacer-lg"> and </div>
+				<div class="col-xs-3 col-md-1 text-center vspacer-lg"> e </div>
 		
 		<input type="hidden" name="FilterAnd[8]" value="and">
 		<input type="hidden" name="FilterField[8]" value="9">  
@@ -504,13 +504,13 @@
 			<div class="row">
 				<div class="col-md-3 col-md-offset-3 col-lg-offset-4 col-lg-2 vspacer-lg">
 					<input type="hidden" name="apply_sorting" value="1">
-					<button type="submit" id="applyFilters" onclick="beforeApplyFilters(event);return true;" class="btn btn-success btn-block btn-lg"><i class="glyphicon glyphicon-ok"></i> Apply filters</button>
+					<button type="submit" id="applyFilters" onclick="beforeApplyFilters(event);return true;" class="btn btn-success btn-block btn-lg"><i class="glyphicon glyphicon-ok"></i> Aplicar filtros</button>
 				</div>
 									<div class="col-md-3 col-lg-2 vspacer-lg">
-						<button type="submit" onclick="beforeApplyFilters(event);return true;" class="btn btn-default btn-block btn-lg" id="SaveFilter" name="SaveFilter_x" value="1"><i class="glyphicon glyphicon-align-left"></i> Save &amp; apply filters</button>
+						<button type="submit" onclick="beforeApplyFilters(event);return true;" class="btn btn-default btn-block btn-lg" id="SaveFilter" name="SaveFilter_x" value="1"><i class="glyphicon glyphicon-align-left"></i> Salvar e aplicar filtros</button>
 					</div>
 								<div class="col-md-3 col-lg-2 vspacer-lg">
-					<button onclick="beforeCancelFilters();" type="submit" id="cancelFilters" class="btn btn-warning btn-block btn-lg"><i class="glyphicon glyphicon-remove"></i> Cancel</button>
+					<button onclick="beforeCancelFilters();" type="submit" id="cancelFilters" class="btn btn-warning btn-block btn-lg"><i class="glyphicon glyphicon-remove"></i> Cancelar</button>
 				</div>
 			</div>
 

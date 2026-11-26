@@ -184,6 +184,7 @@
 		/************************************************/
 		case 'get-count':
 			$permSQL = permissions_sql($ChildTable);
+			if (habita_profile() && $permSQL === false) { http_response_code(403); exit('Acesso negado.'); }
 
 			// if we have a IDs input array, use it
 			// otherwise, populate it with the single SelectedID
@@ -228,6 +229,7 @@
 			}
 
 			$permSQL = permissions_sql($ChildTable);
+			if (habita_profile() && $permSQL === false) { http_response_code(403); exit('Acesso negado.'); }
 
 			// build the user permissions limiter
 			$permissionsWhere = $permSQL['where'] ?? '';

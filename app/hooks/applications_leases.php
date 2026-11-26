@@ -4,6 +4,11 @@
 	function applications_leases_init(&$options, $memberInfo, &$args) {
 		/* Inserted by Search Page Maker for AppGini on 2020-11-18 12:19:27 */
 		$options->FilterPage = 'hooks/applications_leases_filter.php';
+        $unitColumn=array_search('unit',$options->ColFieldName,true);
+        if ($unitColumn!==false) foreach (['ColWidth','ColCaption','ColFieldName','ColNumber'] as $key) array_splice($options->$key,$unitColumn,1);
+        $options->filtersPanel=array_values(array_filter($options->filtersPanel,fn($field)=>$field['field']!=='unit'));
+        unset($options->filterers['unit']);
+        foreach ($options->QueryFieldsCSV as $key=>$field) if ($field==='unit') unset($options->QueryFieldsCSV[$key]);
 		/* End of Search Page Maker for AppGini code */
 
 
@@ -75,35 +80,34 @@
 	}
 
 	function applications_leases_before_insert(&$data, $memberInfo, &$args) {
-		// can current user view this parent?
-		if(!check_record_permission('applicants_and_tenants', $data['tenants'])) return false;
-
-		return TRUE;
+		return habita_validate('applications_leases', $data, $args);
 	}
 
 	function applications_leases_after_insert($data, $memberInfo, &$args) {
+		habita_changed('applications_leases', $data, 'insert', $args);
 
 		return TRUE;
 	}
 
 	function applications_leases_before_update(&$data, $memberInfo, &$args) {
-		// can current user view this parent?
-		if(!check_record_permission('applicants_and_tenants', $data['tenants'])) return false;
-
-		return TRUE;
+		return habita_validate('applications_leases', $data, $args);
 	}
 
 	function applications_leases_after_update($data, $memberInfo, &$args) {
+		habita_changed('applications_leases', $data, 'update', $args);
 
 		return TRUE;
 	}
 
 	function applications_leases_before_delete($selectedID, &$skipChecks, $memberInfo, &$args) {
+		$GLOBALS['habita_deleted']['applications_leases'][$selectedID] = getRecord('applications_leases', $selectedID);
 
 		return TRUE;
 	}
 
 	function applications_leases_after_delete($selectedID, $memberInfo, &$args) {
+		$old = $GLOBALS['habita_deleted']['applications_leases'][$selectedID] ?? [];
+		habita_changed('applications_leases', ['selectedID' => $selectedID], 'delete', ['old_data' => $old]);
 
 	}
 
@@ -117,18 +121,18 @@
 	}
 	function applications_leases_batch_actions(&$args) {
 		/* Inserted by Mass Update on 2020-11-19 11:55:55 */
-		
+
 		/*
 		 * Q: How do I return other custom batch commands not defined in mass_update plugin?
-		 * 
-		 * A: Define your commands ABOVE the 'Inserted by Mass Update' comment above 
-		 * in an array named $custom_actions_top to display them above the commands 
+		 *
+		 * A: Define your commands ABOVE the 'Inserted by Mass Update' comment above
+		 * in an array named $custom_actions_top to display them above the commands
 		 * created by the mass_update plugin.
-		 * 
+		 *
 		 * You can also define commands in an array named $custom_actions_bottom
-		 * (also ABOVE the 'Inserted by Mass Update' comment block) to display them 
+		 * (also ABOVE the 'Inserted by Mass Update' comment block) to display them
 		 * below the commands created by the mass_update plugin.
-		 * 
+		 *
 		*/
 
 		if(!isset($custom_actions_top) || !is_array($custom_actions_top))
@@ -139,7 +143,7 @@
 
 		$command = array(
 			'ghqe4agakj7de10gc0ba' => array(
-				'title' => "Approve application",
+				'title' => "Aprovar proposta",
 				'function' => 'massUpdateCommand_ghqe4agakj7de10gc0ba',
 				'icon' => 'ok'
 			),

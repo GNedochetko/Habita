@@ -2,7 +2,7 @@
 			<!-- Add footer template above here -->
 			<div class="clearfix"></div>
 			<?php if(!Request::val('Embedded')) { ?>
-				<div style="height: 70px;" class="hidden-print"></div>
+				<div style="height: 32px;" class="hidden-print"></div>
 			<?php } ?>
 
 			</div> <!-- /div class="main-content" -->

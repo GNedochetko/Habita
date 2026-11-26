@@ -19,7 +19,6 @@
 			self::initSession();
 			if(empty($_SESSION['memberID'])) {
 				if(!self::setAnonymousAccess()) return false;
-				return self::getUser();
 			}
 
 			$memberInfo = self::getMemberInfo($_SESSION['memberID'], $forceReload);
@@ -437,7 +436,7 @@
 		 */
 		public static function initSession() {
 			// if our app session already initialized, just return
-			if(session_id() && session_name() == SESSION_NAME) return;
+			if(session_status() === PHP_SESSION_ACTIVE && session_name() == SESSION_NAME) return;
 
 			$sh = @ini_get('session.save_handler');
 
@@ -464,6 +463,10 @@
 
 			if(session_id()) { session_write_close(); }
 
-			session_start($options);
+			if(!session_start($options) || session_status() !== PHP_SESSION_ACTIVE) {
+				error_log('Habita: falha ao iniciar sessão. ' . (error_get_last()['message'] ?? 'Sessão PHP inativa.'));
+				if(PHP_SAPI !== 'cli') http_response_code(503);
+				throw new RuntimeException('Não foi possível iniciar a sessão do Habita. Verifique o armazenamento de sessões e os logs do PHP.');
+			}
 		}
 	}

@@ -60,6 +60,10 @@
 	$field = $lookups[$table_name][$field_name];
 
 	$wheres = [];
+	if (habita_profile()) {
+		$scope = habita_role_scope($field['parent_table']);
+		$wheres[] = '(' . ($scope ?? '1=0') . ')';
+	}
 
 	// search term provided?
 	if($search_term) {

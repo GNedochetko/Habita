@@ -20,8 +20,8 @@ function massUpdateCommand_02ra72cumuxuqy0sm1hq(tn, ids) {
 	modal_window({
 		id: 'mass-update-new-value-modal',
 		message: "<div id=\"mass-update-new-value\"><\/div>",
-		title: '<i class="glyphicon glyphicon-tags"></i> ' + 
-			"Change status",
+		title: '<i class="glyphicon glyphicon-tags"></i> ' +
+			"Alterar situação",
 		footer :[{
 			label: massUpdateTranslation.confirm,
 			bs_class: 'primary',
@@ -34,11 +34,12 @@ function massUpdateCommand_02ra72cumuxuqy0sm1hq(tn, ids) {
 				/* send update request */
 				massUpdateAlert(massUpdateTranslation.pleaseWait);
 				$j.ajax({
+                    method: 'POST',
 					url: "hooks\/ajax-mass-update-units-status-02ra72cumuxuqy0sm1hq.php",
-					data: { ids: ids, newValue: newValue },
+					data: { ids: ids, newValue: newValue, csrf_token: AppGini.config.csrfToken },
 					success: function() { location.reload(); },
-					error: function() {
-						massUpdateAlert('<span class="text-danger">' + massUpdateTranslation.error + '</span>', true, 'danger');
+					error: function(xhr) {
+						massUpdateAlert('<span class="text-danger">' + $j('<div>').text((xhr.responseJSON && xhr.responseJSON.error) || massUpdateTranslation.error).html() + '</span>', true, 'danger');
 					}
 				});
 			}
@@ -53,7 +54,7 @@ function massUpdateCommand_02ra72cumuxuqy0sm1hq(tn, ids) {
 			formatNoMatches: function(term){ return massUpdateTranslation.noMatches; },
 			minimumResultsForSearch: 5,
 			loadMorePadding: 200,
-			data: [{"id":"Occupied","text":"Occupied"},{"id":"Listed","text":"Listed"},{"id":"Unlisted","text":"Unlisted"}],
+			data: [{"id":"Occupied","text":"Ocupada"},{"id":"Listed","text":"Disponível"},{"id":"Unlisted","text":"Indisponível"}],
 			escapeMarkup: function(str){ return str; }
 		}).select2('focus');
 	});

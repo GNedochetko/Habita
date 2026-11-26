@@ -23,9 +23,9 @@
 		"`residence_and_rental_history`.`address`" => "address",
 		"`residence_and_rental_history`.`landlord_or_manager_name`" => "landlord_or_manager_name",
 		"`residence_and_rental_history`.`landlord_or_manager_phone`" => "landlord_or_manager_phone",
-		"CONCAT('$', FORMAT(`residence_and_rental_history`.`monthly_rent`, 2))" => "monthly_rent",
-		"if(`residence_and_rental_history`.`duration_of_residency_from`,date_format(`residence_and_rental_history`.`duration_of_residency_from`,'%m/%d/%Y'),'')" => "duration_of_residency_from",
-		"if(`residence_and_rental_history`.`to`,date_format(`residence_and_rental_history`.`to`,'%m/%d/%Y'),'')" => "to",
+		"CONCAT('R$ ', FORMAT(`residence_and_rental_history`.`monthly_rent`, 2, 'de_DE'))" => "monthly_rent",
+		"if(`residence_and_rental_history`.`duration_of_residency_from`,date_format(`residence_and_rental_history`.`duration_of_residency_from`,'%d/%m/%Y'),'')" => "duration_of_residency_from",
+		"if(`residence_and_rental_history`.`to`,date_format(`residence_and_rental_history`.`to`,'%d/%m/%Y'),'')" => "to",
 		"`residence_and_rental_history`.`reason_for_leaving`" => "reason_for_leaving",
 		"`residence_and_rental_history`.`notes`" => "notes",
 	];
@@ -50,9 +50,9 @@
 		"`residence_and_rental_history`.`address`" => "address",
 		"`residence_and_rental_history`.`landlord_or_manager_name`" => "landlord_or_manager_name",
 		"`residence_and_rental_history`.`landlord_or_manager_phone`" => "landlord_or_manager_phone",
-		"CONCAT('$', FORMAT(`residence_and_rental_history`.`monthly_rent`, 2))" => "monthly_rent",
-		"if(`residence_and_rental_history`.`duration_of_residency_from`,date_format(`residence_and_rental_history`.`duration_of_residency_from`,'%m/%d/%Y'),'')" => "duration_of_residency_from",
-		"if(`residence_and_rental_history`.`to`,date_format(`residence_and_rental_history`.`to`,'%m/%d/%Y'),'')" => "to",
+		"CONCAT('R$ ', FORMAT(`residence_and_rental_history`.`monthly_rent`, 2, 'de_DE'))" => "monthly_rent",
+		"if(`residence_and_rental_history`.`duration_of_residency_from`,date_format(`residence_and_rental_history`.`duration_of_residency_from`,'%d/%m/%Y'),'')" => "duration_of_residency_from",
+		"if(`residence_and_rental_history`.`to`,date_format(`residence_and_rental_history`.`to`,'%d/%m/%Y'),'')" => "to",
 		"`residence_and_rental_history`.`reason_for_leaving`" => "reason_for_leaving",
 		"`residence_and_rental_history`.`notes`" => "notes",
 	];
@@ -60,14 +60,14 @@
 	$x->QueryFieldsFilters = [
 		"`residence_and_rental_history`.`id`" => "ID",
 		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Tenant */" => "Tenant",
-		"`residence_and_rental_history`.`address`" => "Address",
-		"`residence_and_rental_history`.`landlord_or_manager_name`" => "Landlord/manager name",
-		"`residence_and_rental_history`.`landlord_or_manager_phone`" => "Landlord/manager phone",
-		"`residence_and_rental_history`.`monthly_rent`" => "Monthly rent",
-		"`residence_and_rental_history`.`duration_of_residency_from`" => "Duration of residency from",
+		"`residence_and_rental_history`.`address`" => "Endereço",
+		"`residence_and_rental_history`.`landlord_or_manager_name`" => "Nome do proprietário ou responsável",
+		"`residence_and_rental_history`.`landlord_or_manager_phone`" => "Telefone do proprietário ou responsável",
+		"`residence_and_rental_history`.`monthly_rent`" => "Aluguel mensal",
+		"`residence_and_rental_history`.`duration_of_residency_from`" => "Início da moradia",
 		"`residence_and_rental_history`.`to`" => "to",
-		"`residence_and_rental_history`.`reason_for_leaving`" => "Reason for leaving",
-		"`residence_and_rental_history`.`notes`" => "Notes",
+		"`residence_and_rental_history`.`reason_for_leaving`" => "Motivo da saída",
+		"`residence_and_rental_history`.`notes`" => "Observações",
 	];
 
 	// Fields that can be quick searched
@@ -77,9 +77,9 @@
 		"`residence_and_rental_history`.`address`" => "address",
 		"`residence_and_rental_history`.`landlord_or_manager_name`" => "landlord_or_manager_name",
 		"`residence_and_rental_history`.`landlord_or_manager_phone`" => "landlord_or_manager_phone",
-		"CONCAT('$', FORMAT(`residence_and_rental_history`.`monthly_rent`, 2))" => "monthly_rent",
-		"if(`residence_and_rental_history`.`duration_of_residency_from`,date_format(`residence_and_rental_history`.`duration_of_residency_from`,'%m/%d/%Y'),'')" => "duration_of_residency_from",
-		"if(`residence_and_rental_history`.`to`,date_format(`residence_and_rental_history`.`to`,'%m/%d/%Y'),'')" => "to",
+		"CONCAT('R$ ', FORMAT(`residence_and_rental_history`.`monthly_rent`, 2, 'de_DE'))" => "monthly_rent",
+		"if(`residence_and_rental_history`.`duration_of_residency_from`,date_format(`residence_and_rental_history`.`duration_of_residency_from`,'%d/%m/%Y'),'')" => "duration_of_residency_from",
+		"if(`residence_and_rental_history`.`to`,date_format(`residence_and_rental_history`.`to`,'%d/%m/%Y'),'')" => "to",
 		"`residence_and_rental_history`.`reason_for_leaving`" => "reason_for_leaving",
 		"`residence_and_rental_history`.`notes`" => "notes",
 	];
@@ -112,20 +112,20 @@
 	$x->QuickSearchText = $Translation['quick search'];
 	$x->ScriptFileName = 'residence_and_rental_history_view.php';
 	$x->RedirectAfterInsert = 'residence_and_rental_history_view.php?SelectedID=#ID#';
-	$x->TableTitle = 'Residence and rental history';
+	$x->TableTitle = 'Histórico de moradia';
 	$x->TableIcon = 'resources/table_icons/document_comment_above.png';
 	$x->PrimaryKey = '`residence_and_rental_history`.`id`';
 
 	// Filters panel
 	$x->filtersPanel = [
 		['field' => 'tenant', 'type' => 'select2', 'label' => 'Tenant'],
-		['field' => 'monthly_rent', 'type' => 'numeric-range', 'label' => 'Monthly rent'],
-		['field' => 'duration_of_residency_from', 'type' => 'date-range', 'label' => 'Duration of residency from'],
-		['field' => 'to', 'type' => 'date-range', 'label' => 'to'],
+		['field' => 'monthly_rent', 'type' => 'numeric-range', 'label' => 'Aluguel mensal'],
+		['field' => 'duration_of_residency_from', 'type' => 'date-range', 'label' => 'Início da moradia'],
+		['field' => 'to', 'type' => 'date-range', 'label' => 'Término'],
 	];
 
 	$x->ColWidth = [180, 120, 100, 80, 100, 80, 120, ];
-	$x->ColCaption = ['Address', 'Landlord/manager name', 'Landlord/manager phone', 'Monthly rent', 'Duration of residency from', 'to', 'Reason for leaving', ];
+	$x->ColCaption = ['Endereço', 'Nome do proprietário ou responsável', 'Telefone do proprietário ou responsável', 'Aluguel mensal', 'Início da moradia', 'Término', 'Motivo da saída', ];
 	$x->ColFieldName = ['address', 'landlord_or_manager_name', 'landlord_or_manager_phone', 'monthly_rent', 'duration_of_residency_from', 'to', 'reason_for_leaving', ];
 	$x->ColNumber  = [3, 4, 5, 6, 7, 8, 9, ];
 

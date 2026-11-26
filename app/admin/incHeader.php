@@ -9,7 +9,7 @@
 		$bootstrap3d = '<link rel="stylesheet" href="' . PREPEND_PATH . 'resources/initializr/css/bootstrap-theme.css" media="screen">' . "\n";
 	}
 ?><!DOCTYPE html>
-<html class="no-js">
+<html class="no-js" lang="pt-BR">
 	<head>
 		<meta charset="<?php echo datalist_db_encoding; ?>">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -17,7 +17,7 @@
 		<meta name="description" content="">
 		<title><?php echo APP_TITLE . ' | ' . $Translation['admin area'] . (isset($GLOBALS['page_title']) ? html_attr(" | {$GLOBALS['page_title']}") : ''); ?></title>
 
-		<link id="browser_favicon" rel="shortcut icon" href="<?= PREPEND_PATH ?>resources/table_icons/administrator.png">
+		<link id="browser_favicon" rel="shortcut icon" href="<?= PREPEND_PATH ?>habita/assets/mark.svg">
 
 		<link rel="stylesheet" href="<?= PREPEND_PATH ?>resources/initializr/css/<?= $theme ?>.css?<?= APP_VERSION ?>">
 		<?= $bootstrap3d ?>
@@ -164,8 +164,9 @@
 				margin-left: .5em;
 			}
 		</style>
-	</head>
-	<body>
+	<link rel="stylesheet" href="<?= PREPEND_PATH ?>habita/assets/habita.css?v=<?= filemtime(__DIR__ . '/../habita/assets/habita.css') ?>">
+</head>
+	<body class="habita habita-admin">
 	<div class="admin-area container theme-<?= $theme; ?> <?= getUserThemeCompact(); ?><?= BOOTSTRAP_3D_EFFECTS ? ' theme-3d' : '' ?><?= rtl(' theme-rtl') ?>">
 
 		<!-- top navbar -->

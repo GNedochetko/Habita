@@ -1,0 +1,17 @@
+{
+  "HABITA_ENV": "azure",
+  "HABITA_APP_URL": "https://SEU-APP.azurewebsites.net",
+  "HABITA_STORAGE_DIR": "/home/habita",
+  "HABITA_SESSION_DIR": "/tmp/habita-sessions",
+  "HABITA_DB_HOST": "SEU-BANCO.mysql.database.azure.com",
+  "HABITA_DB_PORT": "3306",
+  "HABITA_DB_NAME": "habita",
+  "HABITA_DB_USER": "USUARIO_DO_BANCO",
+  "HABITA_DB_PASSWORD": "",
+  "HABITA_DB_SSL_CA": "/etc/ssl/certs/ca-certificates.crt",
+  "HABITA_ADMIN_USER": "admin",
+  "HABITA_ADMIN_PASSWORD": "",
+  "HABITA_MAIL_MODE": "file",
+  "SCM_DO_BUILD_DURING_DEPLOYMENT": "false",
+  "WEBSITES_ENABLE_APP_SERVICE_STORAGE": "true"
+}

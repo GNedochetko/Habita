@@ -75,21 +75,21 @@
 	}
 
 	function properties_before_insert(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('properties', $data, $args);
 	}
 
 	function properties_after_insert($data, $memberInfo, &$args) {
+		habita_changed('properties', $data, 'insert', $args);
 
 		return TRUE;
 	}
 
 	function properties_before_update(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('properties', $data, $args);
 	}
 
 	function properties_after_update($data, $memberInfo, &$args) {
+		habita_changed('properties', $data, 'update', $args);
 
 		return TRUE;
 	}
@@ -100,6 +100,7 @@
 	}
 
 	function properties_after_delete($selectedID, $memberInfo, &$args) {
+		habita_activity('properties', $selectedID, 'delete');
 
 	}
 

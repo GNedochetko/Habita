@@ -10,11 +10,11 @@
 	<div class="row vspacer-md">
 		<div class="col-xs-12 children-links">
 			<button class="btn btn-default btn-lg pull-left dv-form-toggle hidden-xs" type="button" data-toggle="collapse" data-target="#units_dv_form_container" aria-expanded="true" aria-controls="units_dv_form_container" data-title="Hide DV"><i class="glyphicon glyphicon-chevron-up" style="line-height: 32px;"></i></button>
-			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="applications_leases_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="applications_leases_link"><img src="resources/table_icons/curriculum_vitae.png"> Applications/Leases</a>
-			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="applications_leases_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_applications_leases_link"><img src="resources/table_icons/curriculum_vitae.png"> Applications/Leases</a>
+			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="applications_leases_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="applications_leases_link"><img src="resources/table_icons/curriculum_vitae.png"> Propostas e contratos</a>
+			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="applications_leases_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_applications_leases_link"><img src="resources/table_icons/curriculum_vitae.png"> Propostas e contratos</a>
 			<input type="hidden" id="applications_leases_hclink" value="applications_leases_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>">
-			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="unit_photos_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="unit_photos_link"><img src="resources/table_icons/camera_link.png"> Unit photos</a>
-			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="unit_photos_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_unit_photos_link"><img src="resources/table_icons/camera_link.png"> Unit photos</a>
+			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="unit_photos_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="unit_photos_link"><img src="resources/table_icons/camera_link.png"> Fotos do imóvel</a>
+			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="unit_photos_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_unit_photos_link"><img src="resources/table_icons/camera_link.png"> Fotos do imóvel</a>
 			<input type="hidden" id="unit_photos_hclink" value="unit_photos_view.php?filterer_unit=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>">
 			<button class="btn btn-default btn-lg btn-block visible-xs dv-form-toggle" type="button" data-toggle="collapse" data-target="#units_dv_form_container" aria-expanded="true" aria-controls="units_dv_form_container"><i class="glyphicon glyphicon-chevron-up" style="line-height: 32px;"></i> <span data-translate="Hide DV"></span></button>
 			<div class="clearfix"></div>
@@ -39,7 +39,7 @@
 				<!-- Field: Property -->
 				<div class="form-group units-property">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="property" data-parent_link="view_parent_modal">Property</label>
+					<label class="control-label col-lg-3" for="property" data-parent_link="view_parent_modal">Imóvel</label>
 					<div class="col-lg-9">
 						<div class="lookup-flex"><%%COMBO(property)%%><%%PLINK(property)%%><%%ADDNEW(properties)%%></div>
 					</div>
@@ -48,7 +48,7 @@
 				<!-- Field: Unit -->
 				<div class="form-group units-unit_number">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="unit_number">Unit</label>
+					<label class="control-label col-lg-3" for="unit_number">Unidade</label>
 					<div class="col-lg-9">
 						<input maxlength="40" type="text" class="form-control" name="unit_number" id="unit_number" value="<%%VALUE(unit_number)%%>">
 					</div>
@@ -57,9 +57,9 @@
 				<!-- Field: Cover photo -->
 				<div class="form-group units-photo">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3">Cover photo <i class="glyphicon glyphicon-info-sign text-info" data-toggle="collapse" data-target="#photo-description"></i></label>
+					<label class="control-label col-lg-3">Foto de capa <i class="glyphicon glyphicon-info-sign text-info" data-toggle="collapse" data-target="#photo-description"></i></label>
 					<div class="col-lg-9">
-						<span class="help-block bspacer-xs collapse" id="photo-description"><div class="alert alert-info bspacer-xs">Maximum file size allowed: 2000 KB.<br>Allowed file types: jpg, jpeg, gif, png</div></span>
+						<span class="help-block bspacer-xs collapse" id="photo-description"><div class="alert alert-info bspacer-xs">Tamanho máximo do arquivo: 2 MB.<br>Formatos permitidos: jpg, jpeg, gif, png</div></span>
 						<div class="form-control-static well well-sm">
 							<div class="row" style="margin-right: 0; margin-left: 0;">
 								<div class="col-md-6" style="padding-left: 0;"><a href="<%%BASE_UPLOAD_PATH%%><%%VALUE(photo)%%>" data-lightbox="units_dv"><img src="thumbnail.php?i=<%%VALUE(photo)%%>&t=units&f=photo&v=dv" class="img-thumbnail" id="photo-image"></a></div>
@@ -88,7 +88,7 @@
 				<!-- Field: Area (sq. feet) -->
 				<div class="form-group units-size">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="size">Area (sq. feet)</label>
+					<label class="control-label col-lg-3" for="size">Área (m²)</label>
 					<div class="col-lg-9">
 						<input maxlength="40" type="text" class="form-control" name="size" id="size" value="<%%VALUE(size)%%>">
 					</div>
@@ -97,7 +97,7 @@
 				<!-- Field: Country -->
 				<div class="form-group units-country">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3">Country</label>
+					<label class="control-label col-lg-3">País</label>
 					<div class="col-lg-9">
 						<div class="form-control-static" id="country"></div>
 					</div>
@@ -106,7 +106,7 @@
 				<!-- Field: Street -->
 				<div class="form-group units-street">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3">Street</label>
+					<label class="control-label col-lg-3">Endereço</label>
 					<div class="col-lg-9">
 						<div class="form-control-static" id="street"></div>
 					</div>
@@ -115,7 +115,7 @@
 				<!-- Field: City -->
 				<div class="form-group units-city">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3">City</label>
+					<label class="control-label col-lg-3">Cidade</label>
 					<div class="col-lg-9">
 						<div class="form-control-static" id="city"></div>
 					</div>
@@ -124,7 +124,7 @@
 				<!-- Field: State -->
 				<div class="form-group units-state">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3">State</label>
+					<label class="control-label col-lg-3">UF</label>
 					<div class="col-lg-9">
 						<div class="form-control-static" id="state"></div>
 					</div>
@@ -133,7 +133,7 @@
 				<!-- Field: Postal code -->
 				<div class="form-group units-postal_code">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3">Postal code</label>
+					<label class="control-label col-lg-3">CEP</label>
 					<div class="col-lg-9">
 						<div class="form-control-static" id="postal_code"></div>
 					</div>
@@ -142,7 +142,7 @@
 				<!-- Field: Rooms -->
 				<div class="form-group units-rooms">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="rooms">Rooms</label>
+					<label class="control-label col-lg-3" for="rooms">Quartos</label>
 					<div class="col-lg-9">
 						<input maxlength="40" type="text" class="form-control" name="rooms" id="rooms" value="<%%VALUE(rooms)%%>">
 					</div>
@@ -151,7 +151,7 @@
 				<!-- Field: Bathroom -->
 				<div class="form-group units-bathroom">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="bathroom">Bathroom</label>
+					<label class="control-label col-lg-3" for="bathroom">Banheiros</label>
 					<div class="col-lg-9">
 						<input maxlength="17" type="text" class="form-control" name="bathroom" id="bathroom" value="<%%VALUE(bathroom)%%>" onchange="AppGini.Validation.decimal('bathroom', 15, 0)">
 					</div>
@@ -160,7 +160,7 @@
 				<!-- Field: Features -->
 				<div class="form-group units-features">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="features">Features</label>
+					<label class="control-label col-lg-3" for="features">Características</label>
 					<div class="col-lg-9">
 						<%%COMBO(features)%%>
 					</div>
@@ -169,16 +169,16 @@
 				<!-- Field: Rental amount -->
 				<div class="form-group units-rental_amount">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="rental_amount">Rental amount</label>
+					<label class="control-label col-lg-3" for="rental_amount">Valor do aluguel</label>
 					<div class="col-lg-9">
-						<input maxlength="12" type="text" class="form-control" name="rental_amount" id="rental_amount" value="<%%VALUE(rental_amount)%%>" onchange="AppGini.Validation.decimal('rental_amount', 10, 2)">
+						<input maxlength="12" type="number" min="0" step="0.01" class="form-control" name="rental_amount" id="rental_amount" value="<%%VALUE(rental_amount)%%>" onchange="AppGini.Validation.decimal('rental_amount', 10, 2)">
 					</div>
 				</div>
 
 				<!-- Field: Description -->
 				<div class="form-group units-description">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="description">Description</label>
+					<label class="control-label col-lg-3" for="description">Descrição</label>
 					<div class="col-lg-9 has-nicedit">
 						<%%HTMLAREA(description)%%>
 					</div>

@@ -198,7 +198,7 @@ function properties_update(&$selected_id, &$error_message = '') {
 	];
 
 	if($data['property_name'] === '') {
-		echo StyleSheet() . "\n\n<div class=\"alert alert-danger\">{$Translation['error:']} 'Property Name': {$Translation['field not null']}<br><br>";
+		echo StyleSheet() . "\n\n<div class=\"alert alert-danger\">{$Translation['error:']} 'Título do imóvel': {$Translation['field not null']}<br><br>";
 		echo '<a href="" onclick="history.go(-1); return false;">' . $Translation['< back'] . '</a></div>';
 		exit;
 	}
@@ -357,7 +357,7 @@ function properties_form($selectedId = '', $allowUpdate = true, $allowInsert = t
 		$combo_State->ListItem = array_trim(explode('||', entitiesToUTF8(convertLegacyOptions($State_data))));
 		$combo_State->ListData = $combo_State->ListItem;
 	} else {
-		$combo_State->ListItem = array_trim(explode('||', entitiesToUTF8(convertLegacyOptions("AL;;AK;;AS;;AZ;;AR;;CA;;CO;;CT;;DE;;DC;;FM;;FL;;GA;;GU;;HI;;ID;;IL;;IN;;IA;;KS;;KY;;LA;;ME;;MH;;MD;;MA;;MI;;MN;;MS;;MO;;MT;;NE;;NV;;NH;;NJ;;NM;;NY;;NC;;ND;;MP;;OH;;OK;;OR;;PW;;PA;;PR;;RI;;SC;;SD;;TN;;TX;;UT;;VT;;VI;;VA;;WA;;WV;;WI;;WY"))));
+		$combo_State->ListItem = array_trim(explode('||', entitiesToUTF8(convertLegacyOptions("AC;;AL;;AP;;AM;;BA;;CE;;DF;;ES;;GO;;MA;;MT;;MS;;MG;;PA;;PB;;PR;;PE;;PI;;RJ;;RN;;RS;;RO;;RR;;SC;;SP;;SE;;TO"))));
 		$combo_State->ListData = $combo_State->ListItem;
 	}
 	$combo_State->SelectName = 'State';
@@ -383,10 +383,13 @@ function properties_form($selectedId = '', $allowUpdate = true, $allowInsert = t
 		$combo_country->SelectedText = (isset($filterField[1]) && $filterField[1] == '10' && $filterOperator[1] == '<=>' ? $filterValue[1] : entitiesToUTF8(''));
 		$combo_State->SelectedText = (isset($filterField[1]) && $filterField[1] == '13' && $filterOperator[1] == '<=>' ? $filterValue[1] : entitiesToUTF8(''));
 	}
+	$combo_type->ListItem = array_map('habita_label', $combo_type->ListItem);
 	$combo_type->Render();
 	$combo_owner->HTML = '<span id="owner-container' . $rnd1 . '"></span><input type="hidden" name="owner" id="owner' . $rnd1 . '" value="' . html_attr($combo_owner->SelectedData) . '">';
 	$combo_owner->MatchText = '<span id="owner-container-readonly' . $rnd1 . '"></span><input type="hidden" name="owner" id="owner' . $rnd1 . '" value="' . html_attr($combo_owner->SelectedData) . '">';
+	$combo_operating_account->ListItem = array_map('habita_label', $combo_operating_account->ListItem);
 	$combo_operating_account->Render();
+	$combo_country->ListItem = array_map('habita_label', $combo_country->ListItem);
 	$combo_country->Render();
 	$combo_State->Render();
 
@@ -499,7 +502,7 @@ function properties_form($selectedId = '', $allowUpdate = true, $allowInsert = t
 	}
 
 	// process form title
-	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Property details', $templateCode);
+	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Dados do imóvel', $templateCode);
 	$templateCode = str_replace('<%%RND1%%>', $rnd1, $templateCode);
 	$templateCode = str_replace('<%%EMBEDDED%%>', (Request::val('Embedded') ? 'Embedded=1' : ''), $templateCode);
 	// process buttons
@@ -600,7 +603,7 @@ function properties_form($selectedId = '', $allowUpdate = true, $allowInsert = t
 	$templateCode = str_replace('<%%COMBOTEXT(State)%%>', $combo_State->SelectedData, $templateCode);
 
 	/* lookup fields array: 'lookup field name' => ['parent table name', 'lookup field caption'] */
-	$lookup_fields = ['owner' => ['rental_owners', 'Owner'], ];
+	$lookup_fields = ['owner' => ['rental_owners', 'Proprietário'], ];
 	foreach($lookup_fields as $luf => $ptfc) {
 		$pt_perm = getTablePermissions($ptfc[0]);
 

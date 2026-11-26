@@ -31,7 +31,7 @@
 				<!-- Field: Tenant -->
 				<div class="form-group employment_and_income_history-tenant">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="tenant" data-parent_link="view_parent_modal">Tenant</label>
+					<label class="control-label col-lg-3" for="tenant" data-parent_link="view_parent_modal">Inquilino</label>
 					<div class="col-lg-9">
 						<div class="lookup-flex"><%%COMBO(tenant)%%><%%PLINK(tenant)%%><%%ADDNEW(applicants_and_tenants)%%></div>
 					</div>
@@ -40,7 +40,7 @@
 				<!-- Field: Employer name -->
 				<div class="form-group employment_and_income_history-employer_name">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="employer_name">Employer name</label>
+					<label class="control-label col-lg-3" for="employer_name">Empregador</label>
 					<div class="col-lg-9">
 						<input maxlength="100" type="text" class="form-control" name="employer_name" id="employer_name" value="<%%VALUE(employer_name)%%>">
 					</div>
@@ -49,7 +49,7 @@
 				<!-- Field: City -->
 				<div class="form-group employment_and_income_history-city">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="city">City</label>
+					<label class="control-label col-lg-3" for="city">Cidade</label>
 					<div class="col-lg-9">
 						<input maxlength="100" type="text" class="form-control" name="city" id="city" value="<%%VALUE(city)%%>">
 					</div>
@@ -58,16 +58,16 @@
 				<!-- Field: Employer phone -->
 				<div class="form-group employment_and_income_history-employer_phone">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="employer_phone">Employer phone</label>
+					<label class="control-label col-lg-3" for="employer_phone">Telefone do empregador</label>
 					<div class="col-lg-9">
 						<input maxlength="15" type="text" class="form-control" name="employer_phone" id="employer_phone" value="<%%VALUE(employer_phone)%%>">
 					</div>
 				</div>
 
-				<!-- Field: employed from -->
+				<!-- Field: Início do vínculo -->
 				<div class="form-group employment_and_income_history-employed_from">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="employed_from-mm">employed from</label>
+					<label class="control-label col-lg-3" for="employed_from-mm">Início do vínculo</label>
 					<div class="col-lg-9">
 						<%%COMBO(employed_from)%%>
 					</div>
@@ -76,7 +76,7 @@
 				<!-- Field: Employed till -->
 				<div class="form-group employment_and_income_history-employed_till">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="employed_till-mm">Employed till</label>
+					<label class="control-label col-lg-3" for="employed_till-mm">Fim do vínculo</label>
 					<div class="col-lg-9">
 						<%%COMBO(employed_till)%%>
 					</div>
@@ -85,7 +85,7 @@
 				<!-- Field: Occupation -->
 				<div class="form-group employment_and_income_history-occupation">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="occupation">Occupation</label>
+					<label class="control-label col-lg-3" for="occupation">Profissão</label>
 					<div class="col-lg-9">
 						<input maxlength="40" type="text" class="form-control" name="occupation" id="occupation" value="<%%VALUE(occupation)%%>">
 					</div>
@@ -94,7 +94,7 @@
 				<!-- Field: Notes -->
 				<div class="form-group employment_and_income_history-notes">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="notes">Notes</label>
+					<label class="control-label col-lg-3" for="notes">Observações</label>
 					<div class="col-lg-9 has-nicedit">
 						<%%HTMLAREA(notes)%%>
 					</div>

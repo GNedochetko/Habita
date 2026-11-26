@@ -30,11 +30,11 @@
 	</script>
 
 <?php if($advanced_search_mode){ ?>
-	<button class="btn btn-lg btn-success pull-right search_mode" id="simple_search_mode" type="submit" name="Filter_x" value="1">Switch to simple search mode</button>
+	<button class="btn btn-lg btn-success pull-right search_mode" id="simple_search_mode" type="submit" name="Filter_x" value="1">Usar pesquisa simples</button>
 	<script>
 		$j(function() {
 			$j('#simple_search_mode').click(function() {
-				if(!confirm('If you switch to simple search mode, any filters defined here will be lost! Do you still which to proceed?')) return false;
+				if(!confirm('Ao mudar para a pesquisa simples, os filtros atuais serão descartados. Deseja continuar?')) return false;
 				$j('.clear_filter').click();
 			})		
 		})
@@ -43,19 +43,19 @@
 	
 <?php }else{ ?>
 
-	<button class="btn btn-lg btn-default pull-right search_mode" type="submit" name="Filter_x" value="1">Switch to advanced search mode</button>
+	<button class="btn btn-lg btn-default pull-right search_mode" type="submit" name="Filter_x" value="1">Usar pesquisa avançada</button>
 			<!-- %datetimePicker% -->
 			
 			<div class="page-header"><h1>
 				<a href="rental_owners_view.php" style="text-decoration: none; color: inherit;">
-					<img src="resources/table_icons/administrator.png"> 					Landlords Filters</a>
+					<img src="resources/table_icons/administrator.png"> 					Filtros de proprietários</a>
 			</h1></div>
 
 				
 	<div class="row vspacer-lg" style="border-bottom: dotted 2px #DDD;" >
 		
-		<div class="hidden-xs hidden-sm col-md-3 vspacer-lg text-right"><label for="">Last name</label></div>
-		<div class="hidden-md hidden-lg col-xs-12 vspacer-lg"><label for="">Last name</label></div>
+		<div class="hidden-xs hidden-sm col-md-3 vspacer-lg text-right"><label for="">Sobrenome</label></div>
+		<div class="hidden-md hidden-lg col-xs-12 vspacer-lg"><label for="">Sobrenome</label></div>
 		
 				
 		<input type="hidden" name="FilterAnd[1]" value="and">
@@ -78,8 +78,8 @@
 					
 	<div class="row vspacer-lg" style="border-bottom: dotted 2px #DDD;" >
 		
-		<div class="hidden-xs hidden-sm col-md-3 vspacer-lg text-right"><label for="">Phone</label></div>
-		<div class="hidden-md hidden-lg col-xs-12 vspacer-lg"><label for="">Phone</label></div>
+		<div class="hidden-xs hidden-sm col-md-3 vspacer-lg text-right"><label for="">Telefone</label></div>
+		<div class="hidden-md hidden-lg col-xs-12 vspacer-lg"><label for="">Telefone</label></div>
 		
 				
 		<input type="hidden" name="FilterAnd[2]" value="and">
@@ -185,13 +185,13 @@
 			<div class="row">
 				<div class="col-md-3 col-md-offset-3 col-lg-offset-4 col-lg-2 vspacer-lg">
 					<input type="hidden" name="apply_sorting" value="1">
-					<button type="submit" id="applyFilters" onclick="beforeApplyFilters(event);return true;" class="btn btn-success btn-block btn-lg"><i class="glyphicon glyphicon-ok"></i> Apply filters</button>
+					<button type="submit" id="applyFilters" onclick="beforeApplyFilters(event);return true;" class="btn btn-success btn-block btn-lg"><i class="glyphicon glyphicon-ok"></i> Aplicar filtros</button>
 				</div>
 									<div class="col-md-3 col-lg-2 vspacer-lg">
-						<button type="submit" onclick="beforeApplyFilters(event);return true;" class="btn btn-default btn-block btn-lg" id="SaveFilter" name="SaveFilter_x" value="1"><i class="glyphicon glyphicon-align-left"></i> Save &amp; apply filters</button>
+						<button type="submit" onclick="beforeApplyFilters(event);return true;" class="btn btn-default btn-block btn-lg" id="SaveFilter" name="SaveFilter_x" value="1"><i class="glyphicon glyphicon-align-left"></i> Salvar e aplicar filtros</button>
 					</div>
 								<div class="col-md-3 col-lg-2 vspacer-lg">
-					<button onclick="beforeCancelFilters();" type="submit" id="cancelFilters" class="btn btn-warning btn-block btn-lg"><i class="glyphicon glyphicon-remove"></i> Cancel</button>
+					<button onclick="beforeCancelFilters();" type="submit" id="cancelFilters" class="btn btn-warning btn-block btn-lg"><i class="glyphicon glyphicon-remove"></i> Cancelar</button>
 				</div>
 			</div>
 

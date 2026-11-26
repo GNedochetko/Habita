@@ -1,4 +1,5 @@
 <?php
+	require_once __DIR__ . '/../habita/bootstrap.php';
 	// For help on using hooks, please refer to https://bigprof.com/appgini/help/working-with-generated-web-database-application/hooks
 
 	function login_ok($memberInfo, &$args) {
@@ -35,3 +36,10 @@
 
 	}
 
+
+function pwa_manifest($manifest) {
+ $manifest['name']='Habita'; $manifest['short_name']='Habita';
+ $manifest['theme_color']='#247358'; $manifest['background_color']='#f7f8f4';
+ $manifest['icons']=[['src'=>'./habita/assets/mark.svg','sizes'=>'any','type'=>'image/svg+xml','purpose'=>'any']];
+ return $manifest;
+}

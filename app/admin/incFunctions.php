@@ -100,77 +100,77 @@
 
 		/* table groups */
 		$tg = [
-			'Leases',
-			'Assets/Setup'
+			'Locações',
+			'Patrimônio'
 		];
 
 		$all_tables = [
 			/* ['table_name' => [table props assoc array] */
 				'applicants_and_tenants' => [
-					'Caption' => 'Applicants and tenants',
-					'Description' => 'List of applicants/tenants and their current status. Each tenant might have an application or a lease.',
+					'Caption' => 'Inquilinos e interessados',
+					'Description' => 'Pessoas interessadas, inquilinos e seu histórico de locação.',
 					'tableIcon' => 'resources/table_icons/account_balances.png',
 					'group' => $tg[0],
 					'homepageShowCount' => 1
 				],
 				'applications_leases' => [
-					'Caption' => 'Applications/Leases',
-					'Description' => 'This is the application form filled by an applicant to apply for leasing a unit. The application might be changed to a lease when approved.',
+					'Caption' => 'Contratos e propostas',
+					'Description' => 'Propostas e contratos de locação, com valores, prazos e vencimentos.',
 					'tableIcon' => 'resources/table_icons/curriculum_vitae.png',
 					'group' => $tg[0],
 					'homepageShowCount' => 1
 				],
 				'residence_and_rental_history' => [
-					'Caption' => 'Residence and rental history',
-					'Description' => 'Records of the tenant residence and rental history.',
+					'Caption' => 'Histórico de moradia',
+					'Description' => 'Endereços anteriores e histórico de moradia.',
 					'tableIcon' => 'resources/table_icons/document_comment_above.png',
 					'group' => $tg[0],
 					'homepageShowCount' => 1
 				],
 				'employment_and_income_history' => [
-					'Caption' => 'Employment and income history',
-					'Description' => 'Records of the employment and income history of the tenant.',
+					'Caption' => 'Histórico profissional',
+					'Description' => 'Histórico profissional e renda do inquilino.',
 					'tableIcon' => 'resources/table_icons/cash_stack.png',
 					'group' => $tg[0],
 					'homepageShowCount' => 1
 				],
 				'references' => [
-					'Caption' => 'References',
-					'Description' => 'List of references for each tenant.',
+					'Caption' => 'Referências',
+					'Description' => 'Referências de contato dos inquilinos.',
 					'tableIcon' => 'resources/table_icons/application_from_storage.png',
 					'group' => $tg[0],
 					'homepageShowCount' => 1
 				],
 				'rental_owners' => [
-					'Caption' => 'Landlords',
-					'Description' => 'Listing of landlords/owners of rental properties, and all the properties owned by each.',
+					'Caption' => 'Proprietários',
+					'Description' => 'Proprietários e os imóveis vinculados a cada um.',
 					'tableIcon' => 'resources/table_icons/administrator.png',
 					'group' => $tg[1],
 					'homepageShowCount' => 1
 				],
 				'properties' => [
-					'Caption' => 'Properties',
-					'Description' => 'Listing of all properties. Each property has an owner and consists of one or more rental units.',
+					'Caption' => 'Imóveis',
+					'Description' => 'Imóveis, proprietários, endereços e unidades.',
 					'tableIcon' => 'resources/table_icons/application_home.png',
 					'group' => $tg[1],
 					'homepageShowCount' => 1
 				],
 				'property_photos' => [
-					'Caption' => 'Property photos',
+					'Caption' => 'Fotos do imóvel',
 					'Description' => '',
 					'tableIcon' => 'resources/table_icons/camera_link.png',
 					'group' => $tg[1],
 					'homepageShowCount' => 0
 				],
 				'units' => [
-					'Caption' => 'Units',
-					'Description' => 'Listing of all units, its details and current status.',
+					'Caption' => 'Unidades',
+					'Description' => 'Unidades disponíveis ou ocupadas, características e valores.',
 					'tableIcon' => 'resources/table_icons/change_password.png',
 					'group' => $tg[1],
 					'homepageShowCount' => 1
 				],
 				'unit_photos' => [
-					'Caption' => 'Unit photos',
+					'Caption' => 'Fotos da unidade',
 					'Description' => '',
 					'tableIcon' => 'resources/table_icons/camera_link.png',
 					'group' => $tg[1],
@@ -192,16 +192,16 @@
 		$arrAccessTables = [];
 		$arrTables = [
 			/* 'table_name' => ['table caption', 'homepage description', 'icon', 'table group name'] */
-			'applicants_and_tenants' => ['Applicants and tenants', 'List of applicants/tenants and their current status. Each tenant might have an application or a lease.', 'resources/table_icons/account_balances.png', 'Leases'],
-			'applications_leases' => ['Applications/Leases', 'This is the application form filled by an applicant to apply for leasing a unit. The application might be changed to a lease when approved.', 'resources/table_icons/curriculum_vitae.png', 'Leases'],
-			'residence_and_rental_history' => ['Residence and rental history', 'Records of the tenant residence and rental history.', 'resources/table_icons/document_comment_above.png', 'Leases'],
-			'employment_and_income_history' => ['Employment and income history', 'Records of the employment and income history of the tenant.', 'resources/table_icons/cash_stack.png', 'Leases'],
-			'references' => ['References', 'List of references for each tenant.', 'resources/table_icons/application_from_storage.png', 'Leases'],
-			'rental_owners' => ['Landlords', 'Listing of landlords/owners of rental properties, and all the properties owned by each.', 'resources/table_icons/administrator.png', 'Assets/Setup'],
-			'properties' => ['Properties', 'Listing of all properties. Each property has an owner and consists of one or more rental units.', 'resources/table_icons/application_home.png', 'Assets/Setup'],
-			'property_photos' => ['Property photos', '', 'resources/table_icons/camera_link.png', 'Assets/Setup'],
-			'units' => ['Units', 'Listing of all units, its details and current status.', 'resources/table_icons/change_password.png', 'Assets/Setup'],
-			'unit_photos' => ['Unit photos', '', 'resources/table_icons/camera_link.png', 'Assets/Setup'],
+			'applicants_and_tenants' => ['Inquilinos e interessados', 'Pessoas interessadas, inquilinos e seu histórico de locação.', 'resources/table_icons/account_balances.png', 'Locações'],
+			'applications_leases' => ['Contratos e propostas', 'Propostas e contratos de locação, com valores, prazos e vencimentos.', 'resources/table_icons/curriculum_vitae.png', 'Locações'],
+			'residence_and_rental_history' => ['Histórico de moradia', 'Endereços anteriores e histórico de moradia.', 'resources/table_icons/document_comment_above.png', 'Locações'],
+			'employment_and_income_history' => ['Histórico profissional', 'Histórico profissional e renda do inquilino.', 'resources/table_icons/cash_stack.png', 'Locações'],
+			'references' => ['Referências', 'Referências de contato dos inquilinos.', 'resources/table_icons/application_from_storage.png', 'Locações'],
+			'rental_owners' => ['Proprietários', 'Proprietários e os imóveis vinculados a cada um.', 'resources/table_icons/administrator.png', 'Patrimônio'],
+			'properties' => ['Imóveis', 'Imóveis, proprietários, endereços e unidades.', 'resources/table_icons/application_home.png', 'Patrimônio'],
+			'property_photos' => ['Fotos do imóvel', '', 'resources/table_icons/camera_link.png', 'Patrimônio'],
+			'units' => ['Unidades', 'Unidades disponíveis ou ocupadas, características e valores.', 'resources/table_icons/change_password.png', 'Patrimônio'],
+			'unit_photos' => ['Fotos da unidade', '', 'resources/table_icons/camera_link.png', 'Patrimônio'],
 		];
 
 		if($skip_authentication || getLoggedAdmin()) {
@@ -985,77 +985,77 @@
 					'last_name' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Last name',
+							'caption' => 'Sobrenome',
 							'description' => '',
 						],
 					],
 					'first_name' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'First name',
+							'caption' => 'Nome',
 							'description' => '',
 						],
 					],
 					'email' => [
 						'appgini' => "VARCHAR(80) NULL",
 						'info' => [
-							'caption' => 'Email',
+							'caption' => 'E-mail',
 							'description' => '',
 						],
 					],
 					'phone' => [
 						'appgini' => "VARCHAR(15) NULL",
 						'info' => [
-							'caption' => 'Phone',
+							'caption' => 'Telefone',
 							'description' => '',
 						],
 					],
 					'birth_date' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'Birth date',
+							'caption' => 'Data de nascimento',
 							'description' => '',
 						],
 					],
 					'driver_license_number' => [
 						'appgini' => "VARCHAR(15) NULL",
 						'info' => [
-							'caption' => 'Driver license number',
+							'caption' => 'Documento de identificação',
 							'description' => '',
 						],
 					],
 					'driver_license_state' => [
 						'appgini' => "VARCHAR(15) NULL",
 						'info' => [
-							'caption' => 'Driver license state',
+							'caption' => 'UF do documento',
 							'description' => '',
 						],
 					],
 					'requested_lease_term' => [
 						'appgini' => "VARCHAR(15) NULL",
 						'info' => [
-							'caption' => 'Requested lease term',
+							'caption' => 'Prazo desejado',
 							'description' => '',
 						],
 					],
 					'monthly_gross_pay' => [
 						'appgini' => "DECIMAL(8,2) NULL",
 						'info' => [
-							'caption' => 'Monthly gross pay',
+							'caption' => 'Renda mensal',
 							'description' => '',
 						],
 					],
 					'additional_income' => [
 						'appgini' => "DECIMAL(8,2) NULL",
 						'info' => [
-							'caption' => 'Additional income',
+							'caption' => 'Renda adicional',
 							'description' => '',
 						],
 					],
 					'assets' => [
 						'appgini' => "DECIMAL(8,2) NULL",
 						'info' => [
-							'caption' => 'Assets',
+							'caption' => 'Patrimônio',
 							'description' => '',
 						],
 					],
@@ -1069,7 +1069,7 @@
 					'notes' => [
 						'appgini' => "TEXT NULL",
 						'info' => [
-							'caption' => 'Notes',
+							'caption' => 'Observações',
 							'description' => '',
 						],
 					],
@@ -1085,120 +1085,120 @@
 					'tenants' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Applicant/ Tenant',
+							'caption' => 'Inquilino ou interessado',
 							'description' => '',
 						],
 					],
 					'status' => [
 						'appgini' => "VARCHAR(40) NOT NULL DEFAULT 'Application'",
 						'info' => [
-							'caption' => 'Application status',
-							'description' => 'After an application is approved, set this to "Lease". When the lease expires or is terminated, set it to "Historical lease"',
+							'caption' => 'Situação',
+							'description' => 'Após aprovar a proposta, selecione Contrato. Ao encerrar a locação, selecione Encerrado.',
 						],
 					],
 					'property' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Property',
-							'description' => 'The property containing the unit for which the applicant/tenant is applying for a lease.',
+							'caption' => 'Imóvel',
+							'description' => 'Selecione o imóvel da proposta ou do contrato.',
 						],
 					],
 					'unit' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Unit applied for',
+							'caption' => 'Unidade',
 							'description' => '',
 						],
 					],
 					'type' => [
 						'appgini' => "VARCHAR(40) NOT NULL DEFAULT 'Fixed'",
 						'info' => [
-							'caption' => 'Lease type',
-							'description' => 'Specify the type of lease term.',
+							'caption' => 'Tipo de contrato',
+							'description' => 'Selecione o tipo de prazo do contrato.',
 						],
 					],
 					'total_number_of_occupants' => [
 						'appgini' => "VARCHAR(15) NULL",
 						'info' => [
-							'caption' => 'Total number of occupants',
+							'caption' => 'Número de moradores',
 							'description' => '',
 						],
 					],
 					'start_date' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'Lease period from',
+							'caption' => 'Início do contrato',
 							'description' => '',
 						],
 					],
 					'end_date' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'to',
+							'caption' => 'Término',
 							'description' => '',
 						],
 					],
 					'recurring_charges_frequency' => [
 						'appgini' => "VARCHAR(40) NOT NULL DEFAULT 'Monthly'",
 						'info' => [
-							'caption' => 'Recurring charges frequency',
+							'caption' => 'Frequência de cobrança',
 							'description' => '',
 						],
 					],
 					'next_due_date' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'Next due date',
+							'caption' => 'Próximo vencimento',
 							'description' => '',
 						],
 					],
 					'rent' => [
 						'appgini' => "DECIMAL(10,2) NULL",
 						'info' => [
-							'caption' => 'Rental amount',
+							'caption' => 'Valor do aluguel',
 							'description' => '',
 						],
 					],
 					'security_deposit' => [
 						'appgini' => "DECIMAL(15,2) NULL",
 						'info' => [
-							'caption' => 'Security deposit',
+							'caption' => 'Caução',
 							'description' => '',
 						],
 					],
 					'security_deposit_date' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'Security deposit date',
+							'caption' => 'Data da caução',
 							'description' => '',
 						],
 					],
 					'emergency_contact' => [
 						'appgini' => "VARCHAR(100) NULL",
 						'info' => [
-							'caption' => 'Emergency contact',
-							'description' => 'Add all details of whom to contact in case of emergency',
+							'caption' => 'Contato de emergência',
+							'description' => 'Informe o nome e os contatos de quem deve ser avisado em uma emergência.',
 						],
 					],
 					'co_signer_details' => [
 						'appgini' => "VARCHAR(100) NULL",
 						'info' => [
 							'caption' => 'Co signer details',
-							'description' => 'Add all details to your co-signer, for example name, e-mail, address, phone... etc.',
+							'description' => 'Informe nome, e-mail, endereço e telefone do fiador, quando houver.',
 						],
 					],
 					'notes' => [
 						'appgini' => "TEXT NULL",
 						'info' => [
-							'caption' => 'Notes',
-							'description' => 'You can type any notes regarding this applicaton/lease here, for example rejected or cancelled by user or any other notes.',
+							'caption' => 'Observações',
+							'description' => 'Registre observações sobre a proposta ou o contrato, como decisões, cancelamentos e condições combinadas.',
 						],
 					],
 					'agreement' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
 							'caption' => 'Applicant agrees',
-							'description' => '<b>The applicant must agree to the following terms: </b><br><ol><li>I understand that this is a routine application to establish credit, character, employment, and rental history.</li><br><li>I also understand that this is NOT an agreement to rent and that all applications must be approved.</li><br><li>I authorize verification of references given.</li><br><li>I declare that the statements above are true and correct, and I agree that the landlord may terminate my agreement entered into in reliance on any misstatement made above.</li><br></ul>',
+							'description' => '<b>O interessado declara ciência das seguintes informações: </b><br><ol><li>Entendo que este cadastro reúne informações pessoais, profissionais e de moradia para análise da proposta.</li><br><li>Entendo que o cadastro da proposta depende de aprovação e não representa, por si só, a contratação da locação.</li><br><li>Autorizo a verificação das referências informadas.</li><br><li>Declaro que as informações fornecidas são verdadeiras e estou ciente de que inconsistências podem afetar a aprovação da proposta.</li><br></ul>',
 						],
 					],
 				],
@@ -1213,63 +1213,63 @@
 					'tenant' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Tenant',
+							'caption' => 'Inquilino',
 							'description' => '',
 						],
 					],
 					'address' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Address',
+							'caption' => 'Endereço',
 							'description' => '',
 						],
 					],
 					'landlord_or_manager_name' => [
 						'appgini' => "VARCHAR(100) NULL",
 						'info' => [
-							'caption' => 'Landlord/manager name',
+							'caption' => 'Nome do proprietário ou responsável',
 							'description' => '',
 						],
 					],
 					'landlord_or_manager_phone' => [
 						'appgini' => "VARCHAR(15) NULL",
 						'info' => [
-							'caption' => 'Landlord/manager phone',
+							'caption' => 'Telefone do proprietário ou responsável',
 							'description' => '',
 						],
 					],
 					'monthly_rent' => [
 						'appgini' => "DECIMAL(10,2) NULL",
 						'info' => [
-							'caption' => 'Monthly rent',
+							'caption' => 'Aluguel mensal',
 							'description' => '',
 						],
 					],
 					'duration_of_residency_from' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'Duration of residency from',
+							'caption' => 'Início da moradia',
 							'description' => '',
 						],
 					],
 					'to' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'to',
+							'caption' => 'Término',
 							'description' => '',
 						],
 					],
 					'reason_for_leaving' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Reason for leaving',
+							'caption' => 'Motivo da saída',
 							'description' => '',
 						],
 					],
 					'notes' => [
 						'appgini' => "TEXT NULL",
 						'info' => [
-							'caption' => 'Notes',
+							'caption' => 'Observações',
 							'description' => '',
 						],
 					],
@@ -1285,56 +1285,56 @@
 					'tenant' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Tenant',
+							'caption' => 'Inquilino',
 							'description' => '',
 						],
 					],
 					'employer_name' => [
 						'appgini' => "VARCHAR(100) NULL",
 						'info' => [
-							'caption' => 'Employer name',
+							'caption' => 'Empregador',
 							'description' => '',
 						],
 					],
 					'city' => [
 						'appgini' => "VARCHAR(100) NULL",
 						'info' => [
-							'caption' => 'City',
+							'caption' => 'Cidade',
 							'description' => '',
 						],
 					],
 					'employer_phone' => [
 						'appgini' => "VARCHAR(15) NULL",
 						'info' => [
-							'caption' => 'Employer phone',
+							'caption' => 'Telefone do empregador',
 							'description' => '',
 						],
 					],
 					'employed_from' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'employed from',
+							'caption' => 'Início do vínculo',
 							'description' => '',
 						],
 					],
 					'employed_till' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'Employed till',
+							'caption' => 'Fim do vínculo',
 							'description' => '',
 						],
 					],
 					'occupation' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Occupation',
+							'caption' => 'Profissão',
 							'description' => '',
 						],
 					],
 					'notes' => [
 						'appgini' => "TEXT NULL",
 						'info' => [
-							'caption' => 'Notes',
+							'caption' => 'Observações',
 							'description' => '',
 						],
 					],
@@ -1350,21 +1350,21 @@
 					'tenant' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Tenant',
+							'caption' => 'Inquilino',
 							'description' => '',
 						],
 					],
 					'reference_name' => [
 						'appgini' => "VARCHAR(100) NULL",
 						'info' => [
-							'caption' => 'Reference name',
+							'caption' => 'Nome da referência',
 							'description' => '',
 						],
 					],
 					'phone' => [
 						'appgini' => "VARCHAR(15) NULL",
 						'info' => [
-							'caption' => 'Reference phone',
+							'caption' => 'Telefone da referência',
 							'description' => '',
 						],
 					],
@@ -1380,91 +1380,91 @@
 					'first_name' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'First name',
+							'caption' => 'Nome',
 							'description' => '',
 						],
 					],
 					'last_name' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Last name',
+							'caption' => 'Sobrenome',
 							'description' => '',
 						],
 					],
 					'company_name' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Company name',
+							'caption' => 'Empresa',
 							'description' => '',
 						],
 					],
 					'date_of_birth' => [
 						'appgini' => "DATE NULL",
 						'info' => [
-							'caption' => 'Date of birth',
+							'caption' => 'Data de nascimento',
 							'description' => '',
 						],
 					],
 					'primary_email' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Primary email',
+							'caption' => 'E-mail principal',
 							'description' => '',
 						],
 					],
 					'alternate_email' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Alternate email',
+							'caption' => 'E-mail alternativo',
 							'description' => '',
 						],
 					],
 					'phone' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Phone',
+							'caption' => 'Telefone',
 							'description' => '',
 						],
 					],
 					'country' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Country',
+							'caption' => 'País',
 							'description' => '',
 						],
 					],
 					'street' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Street',
+							'caption' => 'Endereço',
 							'description' => '',
 						],
 					],
 					'city' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'City',
+							'caption' => 'Cidade',
 							'description' => '',
 						],
 					],
 					'state' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'State',
+							'caption' => 'UF',
 							'description' => '',
 						],
 					],
 					'zip' => [
 						'appgini' => "DECIMAL(15,0) NULL",
 						'info' => [
-							'caption' => 'Zip',
+							'caption' => 'CEP',
 							'description' => '',
 						],
 					],
 					'comments' => [
 						'appgini' => "TEXT NULL",
 						'info' => [
-							'caption' => 'Comments',
+							'caption' => 'Observações',
 							'description' => '',
 						],
 					],
@@ -1480,91 +1480,91 @@
 					'property_name' => [
 						'appgini' => "VARCHAR(100) NOT NULL",
 						'info' => [
-							'caption' => 'Property Name',
+							'caption' => 'Título do imóvel',
 							'description' => '',
 						],
 					],
 					'photo' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Cover photo',
-							'description' => 'Maximum file size allowed: 2000 KB.<br>Allowed file types: jpg, jpeg, gif, png, webp',
+							'caption' => 'Foto de capa',
+							'description' => 'Tamanho máximo do arquivo: 2 MB.<br>Formatos permitidos: jpg, jpeg, gif, png, webp',
 						],
 					],
 					'type' => [
 						'appgini' => "VARCHAR(40) NOT NULL",
 						'info' => [
-							'caption' => 'Type',
+							'caption' => 'Tipo',
 							'description' => '',
 						],
 					],
 					'number_of_units' => [
 						'appgini' => "DECIMAL(15,0) NULL",
 						'info' => [
-							'caption' => 'Number of units',
+							'caption' => 'Número de unidades',
 							'description' => '',
 						],
 					],
 					'owner' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Owner',
+							'caption' => 'Proprietário',
 							'description' => '',
 						],
 					],
 					'operating_account' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Operating account',
+							'caption' => 'Conta de operação',
 							'description' => '',
 						],
 					],
 					'property_reserve' => [
 						'appgini' => "DECIMAL(15,0) NULL",
 						'info' => [
-							'caption' => 'Property reserve',
+							'caption' => 'Reserva financeira',
 							'description' => '',
 						],
 					],
 					'lease_term' => [
 						'appgini' => "VARCHAR(15) NULL",
 						'info' => [
-							'caption' => 'Lease term',
+							'caption' => 'Prazo de locação',
 							'description' => '',
 						],
 					],
 					'country' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Country',
+							'caption' => 'País',
 							'description' => '',
 						],
 					],
 					'street' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Street',
+							'caption' => 'Endereço',
 							'description' => '',
 						],
 					],
 					'City' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'City',
+							'caption' => 'Cidade',
 							'description' => '',
 						],
 					],
 					'State' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'State',
+							'caption' => 'UF',
 							'description' => '',
 						],
 					],
 					'ZIP' => [
 						'appgini' => "DECIMAL(15,0) NULL",
 						'info' => [
-							'caption' => 'ZIP',
+							'caption' => 'CEP',
 							'description' => '',
 						],
 					],
@@ -1580,21 +1580,21 @@
 					'property' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Property',
+							'caption' => 'Imóvel',
 							'description' => '',
 						],
 					],
 					'photo' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Photo',
-							'description' => 'Maximum file size allowed: 2000 KB.<br>Allowed file types: jpg, jpeg, gif, png',
+							'caption' => 'Foto',
+							'description' => 'Tamanho máximo do arquivo: 2 MB.<br>Formatos permitidos: jpg, jpeg, gif, png',
 						],
 					],
 					'description' => [
 						'appgini' => "TEXT NULL",
 						'info' => [
-							'caption' => 'Description',
+							'caption' => 'Descrição',
 							'description' => '',
 						],
 					],
@@ -1610,22 +1610,22 @@
 					'property' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Property',
+							'caption' => 'Imóvel',
 							'description' => '',
 						],
 					],
 					'unit_number' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Unit',
+							'caption' => 'Unidade',
 							'description' => '',
 						],
 					],
 					'photo' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Cover photo',
-							'description' => 'Maximum file size allowed: 2000 KB.<br>Allowed file types: jpg, jpeg, gif, png',
+							'caption' => 'Foto de capa',
+							'description' => 'Tamanho máximo do arquivo: 2 MB.<br>Formatos permitidos: jpg, jpeg, gif, png',
 						],
 					],
 					'status' => [
@@ -1638,91 +1638,91 @@
 					'size' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Area (sq. feet)',
+							'caption' => 'Área (m²)',
 							'description' => '',
 						],
 					],
 					'country' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Country',
+							'caption' => 'País',
 							'description' => '',
 						],
 					],
 					'street' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Street',
+							'caption' => 'Endereço',
 							'description' => '',
 						],
 					],
 					'city' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'City',
+							'caption' => 'Cidade',
 							'description' => '',
 						],
 					],
 					'state' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'State',
+							'caption' => 'UF',
 							'description' => '',
 						],
 					],
 					'postal_code' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Postal code',
+							'caption' => 'CEP',
 							'description' => '',
 						],
 					],
 					'rooms' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Rooms',
+							'caption' => 'Quartos',
 							'description' => '',
 						],
 					],
 					'bathroom' => [
 						'appgini' => "DECIMAL(15,0) NULL",
 						'info' => [
-							'caption' => 'Bathroom',
+							'caption' => 'Banheiros',
 							'description' => '',
 						],
 					],
 					'features' => [
 						'appgini' => "TEXT NULL",
 						'info' => [
-							'caption' => 'Features',
+							'caption' => 'Características',
 							'description' => '',
 						],
 					],
 					'market_rent' => [
 						'appgini' => "DECIMAL(15,2) NULL",
 						'info' => [
-							'caption' => 'Market rent',
+							'caption' => 'Aluguel de mercado',
 							'description' => '',
 						],
 					],
 					'rental_amount' => [
 						'appgini' => "DECIMAL(10,2) NULL",
 						'info' => [
-							'caption' => 'Rental amount',
+							'caption' => 'Valor do aluguel',
 							'description' => '',
 						],
 					],
 					'deposit_amount' => [
 						'appgini' => "DECIMAL(10,2) NULL",
 						'info' => [
-							'caption' => 'Deposit amount',
+							'caption' => 'Caução',
 							'description' => '',
 						],
 					],
 					'description' => [
 						'appgini' => "TEXT NULL",
 						'info' => [
-							'caption' => 'Description',
+							'caption' => 'Descrição',
 							'description' => '',
 						],
 					],
@@ -1738,21 +1738,21 @@
 					'unit' => [
 						'appgini' => "INT UNSIGNED NULL",
 						'info' => [
-							'caption' => 'Unit',
+							'caption' => 'Unidade',
 							'description' => '',
 						],
 					],
 					'photo' => [
 						'appgini' => "VARCHAR(40) NULL",
 						'info' => [
-							'caption' => 'Photo',
-							'description' => 'Maximum file size allowed: 2000 KB.<br>Allowed file types: jpg, jpeg, gif, png',
+							'caption' => 'Foto',
+							'description' => 'Tamanho máximo do arquivo: 2 MB.<br>Formatos permitidos: jpg, jpeg, gif, png',
 						],
 					],
 					'description' => [
 						'appgini' => "TEXT NULL",
 						'info' => [
-							'caption' => 'Description',
+							'caption' => 'Descrição',
 							'description' => '',
 						],
 					],
@@ -2200,6 +2200,7 @@
 	}
 	########################################################################
 	function application_url($page = '', $s = false) {
+		if (habita_is_azure()) return habita_app_url() . '/' . ltrim($page, '/');
 		if($s === false) $s = $_SERVER;
 
 		$ssl = (
@@ -2525,6 +2526,7 @@
 	 * @return true on success, or a string with the error message on failure.
 	 */
 	function sendmail($mail) {
+		if (function_exists('habita_local_mail') && habita_mail_dir()) return habita_local_mail($mail);
 		if(empty($mail['to'])) return 'No recipient defined';
 
 		// convert legacy 'to' and 'name' to new format [[to, name]]
@@ -2745,7 +2747,7 @@
 	function app_datetime_format($destination = 'php', $datetime = 'd') {
 		switch(strtolower($destination)) {
 			case 'mysql':
-				$date = '%m/%d/%Y';
+				$date = '%d/%m/%Y';
 				$time = '%h:%i:%s %p';
 				break;
 			case 'moment':
@@ -3122,6 +3124,7 @@
 	}
 	#########################################################
 	function getRecord($table, $id) {
+		if (function_exists('habita_role_permissions') && habita_role_permissions($table) !== null && !habita_role_record_allowed($table, $id)) return false;
 		// get PK fieldname
 		if(!$pk = getPKFieldName($table)) return false;
 
@@ -3846,7 +3849,7 @@
 
 		return [
 			'function' => 'linkToMassUpdatePlugin',
-			'title' => 'Want easy bulk updates? <i class="glyphicon glyphicon-new-window"></i>',
+			'title' => 'Atualizações em lote <i class="glyphicon glyphicon-new-window"></i>',
 			'icon' => 'plus-sign',
 			'class' => 'text-bold',
 		];
@@ -3858,6 +3861,7 @@
 	 * @return array assoc array of language codes to language names
 	 */
 	function getLanguagesList() {
+        if (defined('HABITA_LANGUAGE')) return ['pt'=>'Português (Brasil)'];
 		static $cached = null;
 		if($cached !== null) return $cached;
 
@@ -3896,6 +3900,7 @@
 	 * @return string user's preferred language code, or the default language code if not set
 	 */
 	function userLanguage($languageCode = null) {
+        if (defined('HABITA_LANGUAGE')) return HABITA_LANGUAGE;
 		if(defined('APPGINI_SETUP')) return DEFAULT_LANGUAGE;
 
 		if($languageCode != null && strlen($languageCode) == 2) {

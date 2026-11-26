@@ -254,7 +254,7 @@ function rental_owners_form($selectedId = '', $allowUpdate = true, $allowInsert 
 		$combo_state->ListItem = array_trim(explode('||', entitiesToUTF8(convertLegacyOptions($state_data))));
 		$combo_state->ListData = $combo_state->ListItem;
 	} else {
-		$combo_state->ListItem = array_trim(explode('||', entitiesToUTF8(convertLegacyOptions("AL;;AK;;AS;;AZ;;AR;;CA;;CO;;CT;;DE;;DC;;FM;;FL;;GA;;GU;;HI;;ID;;IL;;IN;;IA;;KS;;KY;;LA;;ME;;MH;;MD;;MA;;MI;;MN;;MS;;MO;;MT;;NE;;NV;;NH;;NJ;;NM;;NY;;NC;;ND;;MP;;OH;;OK;;OR;;PW;;PA;;PR;;RI;;SC;;SD;;TN;;TX;;UT;;VT;;VI;;VA;;WA;;WV;;WI;;WY"))));
+		$combo_state->ListItem = array_trim(explode('||', entitiesToUTF8(convertLegacyOptions("AC;;AL;;AP;;AM;;BA;;CE;;DF;;ES;;GO;;MA;;MT;;MS;;MG;;PA;;PB;;PR;;PE;;PI;;RJ;;RN;;RS;;RO;;RR;;SC;;SP;;SE;;TO"))));
 		$combo_state->ListData = $combo_state->ListItem;
 	}
 	$combo_state->SelectName = 'state';
@@ -275,6 +275,7 @@ function rental_owners_form($selectedId = '', $allowUpdate = true, $allowInsert 
 		$combo_country->SelectedText = (isset($filterField[1]) && $filterField[1] == '9' && $filterOperator[1] == '<=>' ? $filterValue[1] : entitiesToUTF8(''));
 		$combo_state->SelectedText = (isset($filterField[1]) && $filterField[1] == '12' && $filterOperator[1] == '<=>' ? $filterValue[1] : entitiesToUTF8(''));
 	}
+	$combo_country->ListItem = array_map('habita_label', $combo_country->ListItem);
 	$combo_country->Render();
 	$combo_state->Render();
 
@@ -306,7 +307,7 @@ function rental_owners_form($selectedId = '', $allowUpdate = true, $allowInsert 
 	}
 
 	// process form title
-	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Rental owner details', $templateCode);
+	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Dados do proprietário', $templateCode);
 	$templateCode = str_replace('<%%RND1%%>', $rnd1, $templateCode);
 	$templateCode = str_replace('<%%EMBEDDED%%>', (Request::val('Embedded') ? 'Embedded=1' : ''), $templateCode);
 	// process buttons

@@ -75,31 +75,33 @@
 	}
 
 	function applicants_and_tenants_before_insert(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('applicants_and_tenants', $data, $args);
 	}
 
 	function applicants_and_tenants_after_insert($data, $memberInfo, &$args) {
+		habita_changed('applicants_and_tenants', $data, 'insert', $args);
 
 		return TRUE;
 	}
 
 	function applicants_and_tenants_before_update(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('applicants_and_tenants', $data, $args);
 	}
 
 	function applicants_and_tenants_after_update($data, $memberInfo, &$args) {
+		habita_changed('applicants_and_tenants', $data, 'update', $args);
 
 		return TRUE;
 	}
 
 	function applicants_and_tenants_before_delete($selectedID, &$skipChecks, $memberInfo, &$args) {
+		if (!habita_profile_delete_allowed('applicants_and_tenants', $selectedID, $args)) return false;
 
 		return TRUE;
 	}
 
 	function applicants_and_tenants_after_delete($selectedID, $memberInfo, &$args) {
+		habita_activity('applicants_and_tenants', $selectedID, 'delete');
 
 	}
 
@@ -113,18 +115,18 @@
 	}
 	function applicants_and_tenants_batch_actions(&$args) {
 		/* Inserted by Mass Update on 2020-11-19 11:55:55 */
-		
+
 		/*
 		 * Q: How do I return other custom batch commands not defined in mass_update plugin?
-		 * 
-		 * A: Define your commands ABOVE the 'Inserted by Mass Update' comment above 
-		 * in an array named $custom_actions_top to display them above the commands 
+		 *
+		 * A: Define your commands ABOVE the 'Inserted by Mass Update' comment above
+		 * in an array named $custom_actions_top to display them above the commands
 		 * created by the mass_update plugin.
-		 * 
+		 *
 		 * You can also define commands in an array named $custom_actions_bottom
-		 * (also ABOVE the 'Inserted by Mass Update' comment block) to display them 
+		 * (also ABOVE the 'Inserted by Mass Update' comment block) to display them
 		 * below the commands created by the mass_update plugin.
-		 * 
+		 *
 		*/
 
 		if(!isset($custom_actions_top) || !is_array($custom_actions_top))
@@ -135,12 +137,12 @@
 
 		$command = array(
 			'm8xfpspfv9y3762768or' => array(
-				'title' => "Change status",
+				'title' => "Alterar situação",
 				'function' => 'massUpdateCommand_m8xfpspfv9y3762768or',
 				'icon' => 'circle-arrow-right'
 			),
 			'li3ml58uplm5oyp54b8x' => array(
-				'title' => "Edit Notes",
+				'title' => "Adicionar observação",
 				'function' => 'massUpdateCommand_li3ml58uplm5oyp54b8x',
 				'icon' => 'pencil'
 			),

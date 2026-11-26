@@ -75,25 +75,21 @@
 	}
 
 	function references_before_insert(&$data, $memberInfo, &$args) {
-		// can current user view this parent?
-		if(!check_record_permission('applicants_and_tenants', $data['tenant'])) return false;
-
-		return TRUE;
+		return habita_validate('references', $data, $args);
 	}
 
 	function references_after_insert($data, $memberInfo, &$args) {
+		habita_changed('references', $data, 'insert', $args);
 
 		return TRUE;
 	}
 
 	function references_before_update(&$data, $memberInfo, &$args) {
-		// can current user view this parent?
-		if(!check_record_permission('applicants_and_tenants', $data['tenant'])) return false;
-
-		return TRUE;
+		return habita_validate('references', $data, $args);
 	}
 
 	function references_after_update($data, $memberInfo, &$args) {
+		habita_changed('references', $data, 'update', $args);
 
 		return TRUE;
 	}
@@ -104,6 +100,7 @@
 	}
 
 	function references_after_delete($selectedID, $memberInfo, &$args) {
+		habita_activity('references', $selectedID, 'delete');
 
 	}
 

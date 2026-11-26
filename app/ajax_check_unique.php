@@ -47,6 +47,8 @@
 	if($id->raw) { // existing record to be excluded from search
 		$where .= " and `{$spk}`!='{$id->sql}'";
 	}
+	$scope = habita_role_scope($table->raw);
+	if ($scope !== null) $where .= ' AND (' . $scope . ')';
 	$chk_query = "select count(1) from `{$table->sql}` where {$where}";
 	$exists = sqlValue($chk_query);
 

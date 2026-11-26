@@ -343,12 +343,16 @@ function applications_leases_form($selectedId = '', $allowUpdate = true, $allowI
 	}
 	$combo_tenants->HTML = '<span id="tenants-container' . $rnd1 . '"></span><input type="hidden" name="tenants" id="tenants' . $rnd1 . '" value="' . html_attr($combo_tenants->SelectedData) . '">';
 	$combo_tenants->MatchText = '<span id="tenants-container-readonly' . $rnd1 . '"></span><input type="hidden" name="tenants" id="tenants' . $rnd1 . '" value="' . html_attr($combo_tenants->SelectedData) . '">';
+    if (!$hasSelectedId) foreach ([$combo_status,$combo_type,$combo_recurring_charges_frequency] as $choice) $choice->SelectedData=$choice->SelectedText;
+	$combo_status->ListItem = array_map('habita_label', $combo_status->ListItem);
 	$combo_status->Render();
 	$combo_property->HTML = '<span id="property-container' . $rnd1 . '"></span><input type="hidden" name="property" id="property' . $rnd1 . '" value="' . html_attr($combo_property->SelectedData) . '">';
 	$combo_property->MatchText = '<span id="property-container-readonly' . $rnd1 . '"></span><input type="hidden" name="property" id="property' . $rnd1 . '" value="' . html_attr($combo_property->SelectedData) . '">';
 	$combo_unit->HTML = '<span id="unit-container' . $rnd1 . '"></span><input type="hidden" name="unit" id="unit' . $rnd1 . '" value="' . html_attr($combo_unit->SelectedData) . '">';
 	$combo_unit->MatchText = '<span id="unit-container-readonly' . $rnd1 . '"></span><input type="hidden" name="unit" id="unit' . $rnd1 . '" value="' . html_attr($combo_unit->SelectedData) . '">';
+	$combo_type->ListItem = array_map('habita_label', $combo_type->ListItem);
 	$combo_type->Render();
+	$combo_recurring_charges_frequency->ListItem = array_map('habita_label', $combo_recurring_charges_frequency->ListItem);
 	$combo_recurring_charges_frequency->Render();
 
 	ob_start();
@@ -624,7 +628,7 @@ function applications_leases_form($selectedId = '', $allowUpdate = true, $allowI
 	}
 
 	// process form title
-	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Application/Lease Info', $templateCode);
+	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Dados da proposta ou contrato', $templateCode);
 	$templateCode = str_replace('<%%RND1%%>', $rnd1, $templateCode);
 	$templateCode = str_replace('<%%EMBEDDED%%>', (Request::val('Embedded') ? 'Embedded=1' : ''), $templateCode);
 	// process buttons
@@ -769,7 +773,7 @@ function applications_leases_form($selectedId = '', $allowUpdate = true, $allowI
 	$templateCode = str_replace('<%%COMBOTEXT(security_deposit_date)%%>', $combo_security_deposit_date->GetHTML(true), $templateCode);
 
 	/* lookup fields array: 'lookup field name' => ['parent table name', 'lookup field caption'] */
-	$lookup_fields = ['tenants' => ['applicants_and_tenants', 'Applicant/ Tenant'], 'property' => ['properties', 'Property'], 'unit' => ['units', 'Unit applied for'], ];
+	$lookup_fields = ['tenants' => ['applicants_and_tenants', 'Inquilino ou interessado'], 'property' => ['properties', 'Imóvel'], 'unit' => ['units', 'Imóvel solicitado'], ];
 	foreach($lookup_fields as $luf => $ptfc) {
 		$pt_perm = getTablePermissions($ptfc[0]);
 

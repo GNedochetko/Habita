@@ -31,7 +31,7 @@
 				<!-- Field: Tenant -->
 				<div class="form-group residence_and_rental_history-tenant">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="tenant" data-parent_link="view_parent_modal">Tenant</label>
+					<label class="control-label col-lg-3" for="tenant" data-parent_link="view_parent_modal">Inquilino</label>
 					<div class="col-lg-9">
 						<div class="lookup-flex"><%%COMBO(tenant)%%><%%PLINK(tenant)%%><%%ADDNEW(applicants_and_tenants)%%></div>
 					</div>
@@ -40,25 +40,25 @@
 				<!-- Field: Address -->
 				<div class="form-group residence_and_rental_history-address">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="address">Address</label>
+					<label class="control-label col-lg-3" for="address">Endereço</label>
 					<div class="col-lg-9">
 						<input maxlength="40" type="text" class="form-control" name="address" id="address" value="<%%VALUE(address)%%>">
 					</div>
 				</div>
 
-				<!-- Field: Landlord/manager name -->
+				<!-- Field: Nome do proprietário ou responsável -->
 				<div class="form-group residence_and_rental_history-landlord_or_manager_name">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="landlord_or_manager_name">Landlord/manager name</label>
+					<label class="control-label col-lg-3" for="landlord_or_manager_name">Nome do proprietário ou responsável</label>
 					<div class="col-lg-9">
 						<input maxlength="100" type="text" class="form-control" name="landlord_or_manager_name" id="landlord_or_manager_name" value="<%%VALUE(landlord_or_manager_name)%%>">
 					</div>
 				</div>
 
-				<!-- Field: Landlord/manager phone -->
+				<!-- Field: Telefone do proprietário ou responsável -->
 				<div class="form-group residence_and_rental_history-landlord_or_manager_phone">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="landlord_or_manager_phone">Landlord/manager phone</label>
+					<label class="control-label col-lg-3" for="landlord_or_manager_phone">Telefone do proprietário ou responsável</label>
 					<div class="col-lg-9">
 						<input maxlength="15" type="text" class="form-control" name="landlord_or_manager_phone" id="landlord_or_manager_phone" value="<%%VALUE(landlord_or_manager_phone)%%>">
 					</div>
@@ -67,16 +67,16 @@
 				<!-- Field: Monthly rent -->
 				<div class="form-group residence_and_rental_history-monthly_rent">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="monthly_rent">Monthly rent</label>
+					<label class="control-label col-lg-3" for="monthly_rent">Aluguel mensal</label>
 					<div class="col-lg-9">
-						<input maxlength="12" type="text" class="form-control" name="monthly_rent" id="monthly_rent" value="<%%VALUE(monthly_rent)%%>" onchange="AppGini.Validation.decimal('monthly_rent', 10, 2)">
+						<input maxlength="12" type="number" min="0" step="0.01" class="form-control" name="monthly_rent" id="monthly_rent" value="<%%VALUE(monthly_rent)%%>" onchange="AppGini.Validation.decimal('monthly_rent', 10, 2)">
 					</div>
 				</div>
 
 				<!-- Field: Duration of residency from -->
 				<div class="form-group residence_and_rental_history-duration_of_residency_from">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="duration_of_residency_from-mm">Duration of residency from</label>
+					<label class="control-label col-lg-3" for="duration_of_residency_from-mm">Início da moradia</label>
 					<div class="col-lg-9">
 						<%%COMBO(duration_of_residency_from)%%>
 					</div>
@@ -85,7 +85,7 @@
 				<!-- Field: to -->
 				<div class="form-group residence_and_rental_history-to">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="to-mm">to</label>
+					<label class="control-label col-lg-3" for="to-mm">Fim</label>
 					<div class="col-lg-9">
 						<%%COMBO(to)%%>
 					</div>
@@ -94,7 +94,7 @@
 				<!-- Field: Reason for leaving -->
 				<div class="form-group residence_and_rental_history-reason_for_leaving">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="reason_for_leaving">Reason for leaving</label>
+					<label class="control-label col-lg-3" for="reason_for_leaving">Motivo da saída</label>
 					<div class="col-lg-9">
 						<input maxlength="40" type="text" class="form-control" name="reason_for_leaving" id="reason_for_leaving" value="<%%VALUE(reason_for_leaving)%%>">
 					</div>
@@ -103,7 +103,7 @@
 				<!-- Field: Notes -->
 				<div class="form-group residence_and_rental_history-notes">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="notes">Notes</label>
+					<label class="control-label col-lg-3" for="notes">Observações</label>
 					<div class="col-lg-9 has-nicedit">
 						<%%HTMLAREA(notes)%%>
 					</div>

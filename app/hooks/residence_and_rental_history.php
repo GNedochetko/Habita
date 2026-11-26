@@ -75,25 +75,21 @@
 	}
 
 	function residence_and_rental_history_before_insert(&$data, $memberInfo, &$args) {
-		// can current user view this parent?
-		if(!check_record_permission('applicants_and_tenants', $data['tenant'])) return false;
-
-		return TRUE;
+		return habita_validate('residence_and_rental_history', $data, $args);
 	}
 
 	function residence_and_rental_history_after_insert($data, $memberInfo, &$args) {
+		habita_changed('residence_and_rental_history', $data, 'insert', $args);
 
 		return TRUE;
 	}
 
 	function residence_and_rental_history_before_update(&$data, $memberInfo, &$args){
-		// can current user view this parent?
-		if(!check_record_permission('applicants_and_tenants', $data['tenant'])) return false;
-
-		return TRUE;
+		return habita_validate('residence_and_rental_history', $data, $args);
 	}
 
 	function residence_and_rental_history_after_update($data, $memberInfo, &$args) {
+		habita_changed('residence_and_rental_history', $data, 'update', $args);
 
 		return TRUE;
 	}
@@ -104,6 +100,7 @@
 	}
 
 	function residence_and_rental_history_after_delete($selectedID, $memberInfo, &$args) {
+		habita_activity('residence_and_rental_history', $selectedID, 'delete');
 
 	}
 

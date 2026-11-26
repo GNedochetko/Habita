@@ -37,7 +37,7 @@ class Thumbnail {
 		if(!is_writable($path)) return false;
 
 		// GD lib not loaded?
-		if(!function_exists('gd_info')) return false;
+		if(!function_exists('gd_info')) return self::usingImageMagick($img, $specs);
 		$gd = gd_info();
 
 		// GD lib older than 2.0?
@@ -132,6 +132,22 @@ class Thumbnail {
 	 * @param string $thumb - path to thumbnail image
 	 * @return string|null - error message if any, or null on success
 	 */
+	private static function usingImageMagick($img, $specs) {
+		if (!is_executable('/usr/bin/magick') || !function_exists('proc_open')) return false;
+		$ext = strtolower(pathinfo($img, PATHINFO_EXTENSION));
+		if (!in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp'], true)) return false;
+		$id = $specs['identifier'] ?? '';
+		if (!preg_match('/^_[a-z0-9]+$/', $id)) return false;
+		$width = max(1, min(2000, (int)$specs['width']));
+		$height = max(1, min(2000, (int)$specs['height']));
+		$thumb = substr($img, 0, -(strlen($ext) + 1)) . $id . '.' . $ext;
+		$command = ['/usr/bin/magick', '-limit', 'memory', '64MiB', '-limit', 'map', '128MiB',
+			'-limit', 'disk', '128MiB', '-limit', 'time', '10', $img . '[0]', '-auto-orient',
+			'-thumbnail', "{$width}x{$height}>", '-strip', $thumb];
+		$process = proc_open($command, [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['file', '/dev/null', 'w']], $pipes);
+		return is_resource($process) && proc_close($process) === 0 && is_file($thumb);
+	}
+
 	public static function fixOrientation($src, $thumb) {
 		// if exif extension is not available, return
 		if(!function_exists('exif_read_data')) return 'Exif extension not available';

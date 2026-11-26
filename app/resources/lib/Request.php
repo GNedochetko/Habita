@@ -49,12 +49,15 @@ class Request {
 	}
 
 	public static function dateComponents($var, $default = '') {
-		return parseMySQLDate(
-			intval(self::val($var .  'Year')) . '-' .
-			intval(self::val($var . 'Month')) . '-' .
-			intval(self::val($var .   'Day')),
-			$default
-		);
+		$year = intval(self::val($var . 'Year'));
+		$month = intval(self::val($var . 'Month'));
+		$day = intval(self::val($var . 'Day'));
+		if (array_key_exists($var . 'Year', $_REQUEST) || array_key_exists($var . 'Month', $_REQUEST) || array_key_exists($var . 'Day', $_REQUEST)) {
+			if (!$year && !$month && !$day) return '';
+			// Keep invalid submitted dates for domain validation; never substitute today.
+			return sprintf('%04d-%02d-%02d', $year, $month, $day);
+		}
+		return parseMySQLDate('0-0-0', $default);
 	}
 
 	public static function datetime($var, $default = '') {

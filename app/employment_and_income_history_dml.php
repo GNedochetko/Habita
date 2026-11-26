@@ -337,7 +337,7 @@ function employment_and_income_history_form($selectedId = '', $allowUpdate = tru
 	}
 
 	// process form title
-	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Employment and income history details', $templateCode);
+	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Dados do histórico profissional', $templateCode);
 	$templateCode = str_replace('<%%RND1%%>', $rnd1, $templateCode);
 	$templateCode = str_replace('<%%EMBEDDED%%>', (Request::val('Embedded') ? 'Embedded=1' : ''), $templateCode);
 	// process buttons
@@ -443,7 +443,7 @@ function employment_and_income_history_form($selectedId = '', $allowUpdate = tru
 	$templateCode = str_replace('<%%COMBOTEXT(employed_till)%%>', $combo_employed_till->GetHTML(true), $templateCode);
 
 	/* lookup fields array: 'lookup field name' => ['parent table name', 'lookup field caption'] */
-	$lookup_fields = ['tenant' => ['applicants_and_tenants', 'Tenant'], ];
+	$lookup_fields = ['tenant' => ['applicants_and_tenants', 'Inquilino'], ];
 	foreach($lookup_fields as $luf => $ptfc) {
 		$pt_perm = getTablePermissions($ptfc[0]);
 

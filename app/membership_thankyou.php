@@ -1,21 +1,8 @@
 <?php
-	include_once(__DIR__ . '/lib.php');
-	include_once(__DIR__ . '/header.php');
-
-	if(Request::val('redir') == 1) {
-		echo '<META HTTP-EQUIV="Refresh" CONTENT="5;url=index.php?signIn=1">';
-	}
+require __DIR__.'/lib.php';
+$x = new stdClass; $x->TableTitle='Conta criada';
+include __DIR__.'/header.php';
+$role = Request::val('profile')==='tenant' ? 'inquilino' : 'proprietário';
 ?>
-
-<div style="width: 100%; max-width: 500px; margin: 0 auto; text-align: left;">
-	<h1 class="text-center"><?php echo $Translation['thanks']; ?></h1>
-
-	<img src="handshake.svg">
-
-	<div><?php echo $Translation['sign in no approval']; ?></div>
-	<br>
-
-	<div><?php echo $Translation['sign in wait approval']; ?></div>
-</div>
-
-<?php include_once(__DIR__ . '/footer.php');
+<section class="h-card h-empty h-signup-success"><span><?= habita_icon('check') ?></span><h1>Seu espaço está pronto.</h1><p>Sua conta de <?= $role ?> foi criada. Entre com seu usuário e senha para começar.</p><a class="h-button" href="index.php?signIn=1">Entrar no Habita <?= habita_icon('arrow') ?></a></section>
+<?php include __DIR__.'/footer.php'; ?>

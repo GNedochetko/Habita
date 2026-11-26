@@ -31,6 +31,7 @@
 
 	// do we have a login request?
 	Authentication::signIn();
+	habita_guard_request();
 
 	loadLanguage();
 

@@ -298,7 +298,7 @@ function applicants_and_tenants_form($selectedId = '', $allowUpdate = true, $all
 		$combo_driver_license_state->ListItem = array_trim(explode('||', entitiesToUTF8(convertLegacyOptions($driver_license_state_data))));
 		$combo_driver_license_state->ListData = $combo_driver_license_state->ListItem;
 	} else {
-		$combo_driver_license_state->ListItem = array_trim(explode('||', entitiesToUTF8(convertLegacyOptions("AL;;AK;;AS;;AZ;;AR;;CA;;CO;;CT;;DE;;DC;;FM;;FL;;GA;;GU;;HI;;ID;;IL;;IN;;IA;;KS;;KY;;LA;;ME;;MH;;MD;;MA;;MI;;MN;;MS;;MO;;MT;;NE;;NV;;NH;;NJ;;NM;;NY;;NC;;ND;;MP;;OH;;OK;;OR;;PW;;PA;;PR;;RI;;SC;;SD;;TN;;TX;;UT;;VT;;VI;;VA;;WA;;WV;;WI;;WY"))));
+		$combo_driver_license_state->ListItem = array_trim(explode('||', entitiesToUTF8(convertLegacyOptions("AC;;AL;;AP;;AM;;BA;;CE;;DF;;ES;;GO;;MA;;MT;;MS;;MG;;PA;;PB;;PR;;PE;;PI;;RJ;;RN;;RS;;RO;;RR;;SC;;SP;;SE;;TO"))));
 		$combo_driver_license_state->ListData = $combo_driver_license_state->ListItem;
 	}
 	$combo_driver_license_state->SelectName = 'driver_license_state';
@@ -336,6 +336,8 @@ function applicants_and_tenants_form($selectedId = '', $allowUpdate = true, $all
 		$combo_status->SelectedText = (isset($filterField[1]) && $filterField[1] == '13' && $filterOperator[1] == '<=>' ? $filterValue[1] : entitiesToUTF8('Applicant'));
 	}
 	$combo_driver_license_state->Render();
+    if (!$hasSelectedId) $combo_status->SelectedData=$combo_status->SelectedText;
+	$combo_status->ListItem = array_map('habita_label', $combo_status->ListItem);
 	$combo_status->Render();
 
 	// code for template based detail view forms
@@ -350,7 +352,7 @@ function applicants_and_tenants_form($selectedId = '', $allowUpdate = true, $all
 	}
 
 	// process form title
-	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Applicant/Tenant Info', $templateCode);
+	$templateCode = str_replace('<%%DETAIL_VIEW_TITLE%%>', 'Dados do interessado ou inquilino', $templateCode);
 	$templateCode = str_replace('<%%RND1%%>', $rnd1, $templateCode);
 	$templateCode = str_replace('<%%EMBEDDED%%>', (Request::val('Embedded') ? 'Embedded=1' : ''), $templateCode);
 	// process buttons

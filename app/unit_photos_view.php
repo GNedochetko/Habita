@@ -41,8 +41,8 @@
 	// Fields that can be filtered
 	$x->QueryFieldsFilters = [
 		"`unit_photos`.`id`" => "ID",
-		"IF(    CHAR_LENGTH(`properties1`.`property_name`) || CHAR_LENGTH(`units1`.`unit_number`), CONCAT_WS('',   `properties1`.`property_name`, ' - unit# ', `units1`.`unit_number`), '') /* Unit */" => "Unit",
-		"`unit_photos`.`description`" => "Description",
+		"IF(    CHAR_LENGTH(`properties1`.`property_name`) || CHAR_LENGTH(`units1`.`unit_number`), CONCAT_WS('',   `properties1`.`property_name`, ' - unit# ', `units1`.`unit_number`), '') /* Unit */" => "Unidade",
+		"`unit_photos`.`description`" => "Descrição",
 	];
 
 	// Fields that can be quick searched
@@ -53,7 +53,7 @@
 	];
 
 	// Lookup fields that can be used as filterers
-	$x->filterers = ['unit' => 'Unit', ];
+	$x->filterers = ['unit' => 'Unidade', ];
 
 	$x->QueryFrom = "`unit_photos` LEFT JOIN `units` as units1 ON `units1`.`id`=`unit_photos`.`unit` LEFT JOIN `properties` as properties1 ON `properties1`.`id`=`units1`.`property` ";
 	$x->QueryWhere = '';
@@ -80,17 +80,17 @@
 	$x->QuickSearchText = $Translation['quick search'];
 	$x->ScriptFileName = 'unit_photos_view.php';
 	$x->RedirectAfterInsert = 'unit_photos_view.php?SelectedID=#ID#';
-	$x->TableTitle = 'Unit photos';
+	$x->TableTitle = 'Fotos da unidade';
 	$x->TableIcon = 'resources/table_icons/camera_link.png';
 	$x->PrimaryKey = '`unit_photos`.`id`';
 
 	// Filters panel
 	$x->filtersPanel = [
-		['field' => 'unit', 'type' => 'select2', 'label' => 'Unit'],
+		['field' => 'unit', 'type' => 'select2', 'label' => 'Unidade'],
 	];
 
 	$x->ColWidth = [150, 150, ];
-	$x->ColCaption = ['Photo', 'Description', ];
+	$x->ColCaption = ['Foto', 'Descrição', ];
 	$x->ColFieldName = ['photo', 'description', ];
 	$x->ColNumber  = [3, 4, ];
 

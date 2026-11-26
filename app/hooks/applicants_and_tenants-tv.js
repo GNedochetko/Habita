@@ -20,8 +20,8 @@ function massUpdateCommand_m8xfpspfv9y3762768or(tn, ids) {
 	modal_window({
 		id: 'mass-update-new-value-modal',
 		message: "<div id=\"mass-update-new-value\"><\/div>",
-		title: '<i class="glyphicon glyphicon-circle-arrow-right"></i> ' + 
-			"Change status",
+		title: '<i class="glyphicon glyphicon-circle-arrow-right"></i> ' +
+			"Alterar situação",
 		footer :[{
 			label: massUpdateTranslation.confirm,
 			bs_class: 'primary',
@@ -34,11 +34,12 @@ function massUpdateCommand_m8xfpspfv9y3762768or(tn, ids) {
 				/* send update request */
 				massUpdateAlert(massUpdateTranslation.pleaseWait);
 				$j.ajax({
+                    method: 'POST',
 					url: "hooks\/ajax-mass-update-applicants_and_tenants-status-m8xfpspfv9y3762768or.php",
-					data: { ids: ids, newValue: newValue },
+					data: { ids: ids, newValue: newValue, csrf_token: AppGini.config.csrfToken },
 					success: function() { location.reload(); },
-					error: function() {
-						massUpdateAlert('<span class="text-danger">' + massUpdateTranslation.error + '</span>', true, 'danger');
+					error: function(xhr) {
+						massUpdateAlert('<span class="text-danger">' + $j('<div>').text((xhr.responseJSON && xhr.responseJSON.error) || massUpdateTranslation.error).html() + '</span>', true, 'danger');
 					}
 				});
 			}
@@ -53,7 +54,7 @@ function massUpdateCommand_m8xfpspfv9y3762768or(tn, ids) {
 			formatNoMatches: function(term){ return massUpdateTranslation.noMatches; },
 			minimumResultsForSearch: 5,
 			loadMorePadding: 200,
-			data: [{"id":"Applicant","text":"Applicant"},{"id":"Tenant","text":"Tenant"},{"id":"Previous tenant","text":"Previous tenant"}],
+			data: [{"id":"Applicant","text":"Interessado"},{"id":"Tenant","text":"Inquilino"},{"id":"Previous tenant","text":"Ex-inquilino"}],
 			escapeMarkup: function(str){ return str; }
 		}).select2('focus');
 	});
@@ -67,7 +68,7 @@ function massUpdateCommand_li3ml58uplm5oyp54b8x(tn, ids) {
 	modal_window({
 		id: 'mass-update-new-value-modal',
 		message: "<textarea rows=\"4\" cols=\"50\" class=\"form-control\" id=\"mass-update-new-value\"><\/textarea>",
-		title: '<i class="glyphicon glyphicon-pencil"></i> ' + 
+		title: '<i class="glyphicon glyphicon-pencil"></i> ' +
 			"Edit Notes",
 		footer :[{
 			label: massUpdateTranslation.confirm,
@@ -81,11 +82,12 @@ function massUpdateCommand_li3ml58uplm5oyp54b8x(tn, ids) {
 				/* send update request */
 				massUpdateAlert(massUpdateTranslation.pleaseWait);
 				$j.ajax({
+                    method: 'POST',
 					url: "hooks\/ajax-mass-update-applicants_and_tenants-notes-li3ml58uplm5oyp54b8x.php",
-					data: { ids: ids, newValue: newValue },
+					data: { ids: ids, newValue: newValue, csrf_token: AppGini.config.csrfToken },
 					success: function() { location.reload(); },
-					error: function() {
-						massUpdateAlert('<span class="text-danger">' + massUpdateTranslation.error + '</span>', true, 'danger');
+					error: function(xhr) {
+						massUpdateAlert('<span class="text-danger">' + $j('<div>').text((xhr.responseJSON && xhr.responseJSON.error) || massUpdateTranslation.error).html() + '</span>', true, 'danger');
 					}
 				});
 			}

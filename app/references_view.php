@@ -21,7 +21,7 @@
 		"`references`.`id`" => "id",
 		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Tenant */" => "tenant",
 		"`references`.`reference_name`" => "reference_name",
-		"CONCAT_WS('-', LEFT(`references`.`phone`,3), MID(`references`.`phone`,4,3), RIGHT(`references`.`phone`,4))" => "phone",
+		"`references`.`phone`" => "phone",
 	];
 	// mapping incoming sort by requests to actual query fields
 	$x->SortFields = [
@@ -36,14 +36,14 @@
 		"`references`.`id`" => "id",
 		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Tenant */" => "tenant",
 		"`references`.`reference_name`" => "reference_name",
-		"CONCAT_WS('-', LEFT(`references`.`phone`,3), MID(`references`.`phone`,4,3), RIGHT(`references`.`phone`,4))" => "phone",
+		"`references`.`phone`" => "phone",
 	];
 	// Fields that can be filtered
 	$x->QueryFieldsFilters = [
 		"`references`.`id`" => "ID",
 		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Tenant */" => "Tenant",
-		"`references`.`reference_name`" => "Reference name",
-		"`references`.`phone`" => "Reference phone",
+		"`references`.`reference_name`" => "Nome da referência",
+		"`references`.`phone`" => "Telefone da referência",
 	];
 
 	// Fields that can be quick searched
@@ -51,7 +51,7 @@
 		"`references`.`id`" => "id",
 		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Tenant */" => "tenant",
 		"`references`.`reference_name`" => "reference_name",
-		"CONCAT_WS('-', LEFT(`references`.`phone`,3), MID(`references`.`phone`,4,3), RIGHT(`references`.`phone`,4))" => "phone",
+		"`references`.`phone`" => "phone",
 	];
 
 	// Lookup fields that can be used as filterers
@@ -82,7 +82,7 @@
 	$x->QuickSearchText = $Translation['quick search'];
 	$x->ScriptFileName = 'references_view.php';
 	$x->RedirectAfterInsert = 'references_view.php?SelectedID=#ID#';
-	$x->TableTitle = 'References';
+	$x->TableTitle = 'Referências';
 	$x->TableIcon = 'resources/table_icons/application_from_storage.png';
 	$x->PrimaryKey = '`references`.`id`';
 
@@ -92,7 +92,7 @@
 	];
 
 	$x->ColWidth = [160, 160, ];
-	$x->ColCaption = ['Reference name', 'Reference phone', ];
+	$x->ColCaption = ['Nome da referência', 'Telefone da referência', ];
 	$x->ColFieldName = ['reference_name', 'phone', ];
 	$x->ColNumber  = [3, 4, ];
 

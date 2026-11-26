@@ -34,6 +34,7 @@
 	if($v != 'tv' && $v != 'dv')   getImage();
 	if($i == 'blank.gif') getImage();
 
+	if (!habita_media_allowed($i)) { http_response_code(403); exit; }
 	$img = $p[$t][$f] . $i;
 	$thumb = str_replace(".{$m[1]}ffffgggg", "_$v.{$m[1]}", $img . 'ffffgggg');
 
@@ -51,7 +52,7 @@
 			$exit = true;
 		}
 
-		$maxAge = 30 * 86400; // 30 days
+		$maxAge = 0; // 30 days
 		$lastModified = @filemtime($img);
 		$fileSize = @filesize($img);
 		$etag = ($lastModified && $fileSize !== false) ? md5($img . $lastModified . $fileSize) : '';

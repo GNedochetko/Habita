@@ -25,13 +25,13 @@
 		"IF(    CHAR_LENGTH(`units1`.`unit_number`), CONCAT_WS('',   `units1`.`unit_number`), '') /* Unit applied for */" => "unit",
 		"`applications_leases`.`type`" => "type",
 		"`applications_leases`.`total_number_of_occupants`" => "total_number_of_occupants",
-		"if(`applications_leases`.`start_date`,date_format(`applications_leases`.`start_date`,'%m/%d/%Y'),'')" => "start_date",
-		"if(`applications_leases`.`end_date`,date_format(`applications_leases`.`end_date`,'%m/%d/%Y'),'')" => "end_date",
+		"if(`applications_leases`.`start_date`,date_format(`applications_leases`.`start_date`,'%d/%m/%Y'),'')" => "start_date",
+		"if(`applications_leases`.`end_date`,date_format(`applications_leases`.`end_date`,'%d/%m/%Y'),'')" => "end_date",
 		"`applications_leases`.`recurring_charges_frequency`" => "recurring_charges_frequency",
-		"if(`applications_leases`.`next_due_date`,date_format(`applications_leases`.`next_due_date`,'%m/%d/%Y'),'')" => "next_due_date",
-		"CONCAT('$', FORMAT(`applications_leases`.`rent`, 2))" => "rent",
-		"CONCAT('$', FORMAT(`applications_leases`.`security_deposit`, 2))" => "security_deposit",
-		"if(`applications_leases`.`security_deposit_date`,date_format(`applications_leases`.`security_deposit_date`,'%m/%d/%Y'),'')" => "security_deposit_date",
+		"if(`applications_leases`.`next_due_date`,date_format(`applications_leases`.`next_due_date`,'%d/%m/%Y'),'')" => "next_due_date",
+		"CONCAT('R$ ', FORMAT(`applications_leases`.`rent`, 2, 'de_DE'))" => "rent",
+		"CONCAT('R$ ', FORMAT(`applications_leases`.`security_deposit`, 2, 'de_DE'))" => "security_deposit",
+		"if(`applications_leases`.`security_deposit_date`,date_format(`applications_leases`.`security_deposit_date`,'%d/%m/%Y'),'')" => "security_deposit_date",
 		"`applications_leases`.`emergency_contact`" => "emergency_contact",
 		"`applications_leases`.`co_signer_details`" => "co_signer_details",
 		"`applications_leases`.`notes`" => "notes",
@@ -68,13 +68,13 @@
 		"IF(    CHAR_LENGTH(`units1`.`unit_number`), CONCAT_WS('',   `units1`.`unit_number`), '') /* Unit applied for */" => "unit",
 		"`applications_leases`.`type`" => "type",
 		"`applications_leases`.`total_number_of_occupants`" => "total_number_of_occupants",
-		"if(`applications_leases`.`start_date`,date_format(`applications_leases`.`start_date`,'%m/%d/%Y'),'')" => "start_date",
-		"if(`applications_leases`.`end_date`,date_format(`applications_leases`.`end_date`,'%m/%d/%Y'),'')" => "end_date",
+		"if(`applications_leases`.`start_date`,date_format(`applications_leases`.`start_date`,'%d/%m/%Y'),'')" => "start_date",
+		"if(`applications_leases`.`end_date`,date_format(`applications_leases`.`end_date`,'%d/%m/%Y'),'')" => "end_date",
 		"`applications_leases`.`recurring_charges_frequency`" => "recurring_charges_frequency",
-		"if(`applications_leases`.`next_due_date`,date_format(`applications_leases`.`next_due_date`,'%m/%d/%Y'),'')" => "next_due_date",
-		"CONCAT('$', FORMAT(`applications_leases`.`rent`, 2))" => "rent",
-		"CONCAT('$', FORMAT(`applications_leases`.`security_deposit`, 2))" => "security_deposit",
-		"if(`applications_leases`.`security_deposit_date`,date_format(`applications_leases`.`security_deposit_date`,'%m/%d/%Y'),'')" => "security_deposit_date",
+		"if(`applications_leases`.`next_due_date`,date_format(`applications_leases`.`next_due_date`,'%d/%m/%Y'),'')" => "next_due_date",
+		"CONCAT('R$ ', FORMAT(`applications_leases`.`rent`, 2, 'de_DE'))" => "rent",
+		"CONCAT('R$ ', FORMAT(`applications_leases`.`security_deposit`, 2, 'de_DE'))" => "security_deposit",
+		"if(`applications_leases`.`security_deposit_date`,date_format(`applications_leases`.`security_deposit_date`,'%d/%m/%Y'),'')" => "security_deposit_date",
 		"`applications_leases`.`emergency_contact`" => "emergency_contact",
 		"`applications_leases`.`co_signer_details`" => "co_signer_details",
 		"`applications_leases`.`notes`" => "notes",
@@ -83,22 +83,22 @@
 	// Fields that can be filtered
 	$x->QueryFieldsFilters = [
 		"`applications_leases`.`id`" => "ID",
-		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Applicant/ Tenant */" => "Applicant/ Tenant",
-		"`applications_leases`.`status`" => "Application status",
-		"IF(    CHAR_LENGTH(`properties1`.`property_name`), CONCAT_WS('',   `properties1`.`property_name`), '') /* Property */" => "Property",
-		"IF(    CHAR_LENGTH(`units1`.`unit_number`), CONCAT_WS('',   `units1`.`unit_number`), '') /* Unit applied for */" => "Unit applied for",
-		"`applications_leases`.`type`" => "Lease type",
-		"`applications_leases`.`total_number_of_occupants`" => "Total number of occupants",
-		"`applications_leases`.`start_date`" => "Lease period from",
-		"`applications_leases`.`end_date`" => "to",
-		"`applications_leases`.`recurring_charges_frequency`" => "Recurring charges frequency",
-		"`applications_leases`.`next_due_date`" => "Next due date",
-		"`applications_leases`.`rent`" => "Rental amount",
-		"`applications_leases`.`security_deposit`" => "Security deposit",
-		"`applications_leases`.`security_deposit_date`" => "Security deposit date",
-		"`applications_leases`.`emergency_contact`" => "Emergency contact",
+		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Applicant/ Tenant */" => "Inquilino ou interessado",
+		"`applications_leases`.`status`" => "Situação",
+		"IF(    CHAR_LENGTH(`properties1`.`property_name`), CONCAT_WS('',   `properties1`.`property_name`), '') /* Property */" => "Imóvel",
+		"IF(    CHAR_LENGTH(`units1`.`unit_number`), CONCAT_WS('',   `units1`.`unit_number`), '') /* Unit applied for */" => "Unidade",
+		"`applications_leases`.`type`" => "Tipo de contrato",
+		"`applications_leases`.`total_number_of_occupants`" => "Número de moradores",
+		"`applications_leases`.`start_date`" => "Início do contrato",
+		"`applications_leases`.`end_date`" => "Término",
+		"`applications_leases`.`recurring_charges_frequency`" => "Frequência de cobrança",
+		"`applications_leases`.`next_due_date`" => "Próximo vencimento",
+		"`applications_leases`.`rent`" => "Valor do aluguel",
+		"`applications_leases`.`security_deposit`" => "Caução",
+		"`applications_leases`.`security_deposit_date`" => "Data da caução",
+		"`applications_leases`.`emergency_contact`" => "Contato de emergência",
 		"`applications_leases`.`co_signer_details`" => "Co signer details",
-		"`applications_leases`.`notes`" => "Notes",
+		"`applications_leases`.`notes`" => "Observações",
 		"`applications_leases`.`agreement`" => "Applicant agrees",
 	];
 
@@ -111,13 +111,13 @@
 		"IF(    CHAR_LENGTH(`units1`.`unit_number`), CONCAT_WS('',   `units1`.`unit_number`), '') /* Unit applied for */" => "unit",
 		"`applications_leases`.`type`" => "type",
 		"`applications_leases`.`total_number_of_occupants`" => "total_number_of_occupants",
-		"if(`applications_leases`.`start_date`,date_format(`applications_leases`.`start_date`,'%m/%d/%Y'),'')" => "start_date",
-		"if(`applications_leases`.`end_date`,date_format(`applications_leases`.`end_date`,'%m/%d/%Y'),'')" => "end_date",
+		"if(`applications_leases`.`start_date`,date_format(`applications_leases`.`start_date`,'%d/%m/%Y'),'')" => "start_date",
+		"if(`applications_leases`.`end_date`,date_format(`applications_leases`.`end_date`,'%d/%m/%Y'),'')" => "end_date",
 		"`applications_leases`.`recurring_charges_frequency`" => "recurring_charges_frequency",
-		"if(`applications_leases`.`next_due_date`,date_format(`applications_leases`.`next_due_date`,'%m/%d/%Y'),'')" => "next_due_date",
-		"CONCAT('$', FORMAT(`applications_leases`.`rent`, 2))" => "rent",
-		"CONCAT('$', FORMAT(`applications_leases`.`security_deposit`, 2))" => "security_deposit",
-		"if(`applications_leases`.`security_deposit_date`,date_format(`applications_leases`.`security_deposit_date`,'%m/%d/%Y'),'')" => "security_deposit_date",
+		"if(`applications_leases`.`next_due_date`,date_format(`applications_leases`.`next_due_date`,'%d/%m/%Y'),'')" => "next_due_date",
+		"CONCAT('R$ ', FORMAT(`applications_leases`.`rent`, 2, 'de_DE'))" => "rent",
+		"CONCAT('R$ ', FORMAT(`applications_leases`.`security_deposit`, 2, 'de_DE'))" => "security_deposit",
+		"if(`applications_leases`.`security_deposit_date`,date_format(`applications_leases`.`security_deposit_date`,'%d/%m/%Y'),'')" => "security_deposit_date",
 		"`applications_leases`.`emergency_contact`" => "emergency_contact",
 		"`applications_leases`.`co_signer_details`" => "co_signer_details",
 		"`applications_leases`.`notes`" => "notes",
@@ -125,7 +125,7 @@
 	];
 
 	// Lookup fields that can be used as filterers
-	$x->filterers = ['tenants' => 'Applicant/ Tenant', 'property' => 'Property', 'unit' => 'Unit applied for', ];
+	$x->filterers = ['tenants' => 'Inquilino ou interessado', 'property' => 'Imóvel', 'unit' => 'Unidade', ];
 
 	$x->QueryFrom = "`applications_leases` LEFT JOIN `applicants_and_tenants` as applicants_and_tenants1 ON `applicants_and_tenants1`.`id`=`applications_leases`.`tenants` LEFT JOIN `properties` as properties1 ON `properties1`.`id`=`applications_leases`.`property` LEFT JOIN `units` as units1 ON `units1`.`id`=`applications_leases`.`unit` ";
 	$x->QueryWhere = '';
@@ -152,26 +152,26 @@
 	$x->QuickSearchText = $Translation['quick search'];
 	$x->ScriptFileName = 'applications_leases_view.php';
 	$x->RedirectAfterInsert = 'applications_leases_view.php?SelectedID=#ID#';
-	$x->TableTitle = 'Applications/Leases';
+	$x->TableTitle = 'Contratos e propostas';
 	$x->TableIcon = 'resources/table_icons/curriculum_vitae.png';
 	$x->PrimaryKey = '`applications_leases`.`id`';
 
 	// Filters panel
 	$x->filtersPanel = [
-		['field' => 'tenants', 'type' => 'select2', 'label' => 'Applicant/ Tenant'],
-		['field' => 'status', 'type' => 'select2', 'label' => 'Application status'],
-		['field' => 'property', 'type' => 'select2', 'label' => 'Property'],
-		['field' => 'unit', 'type' => 'select2', 'label' => 'Unit applied for'],
-		['field' => 'type', 'type' => 'select2', 'label' => 'Lease type'],
-		['field' => 'start_date', 'type' => 'date-range', 'label' => 'Lease period from'],
-		['field' => 'end_date', 'type' => 'date-range', 'label' => 'to'],
-		['field' => 'recurring_charges_frequency', 'type' => 'select2', 'label' => 'Recurring charges frequency'],
-		['field' => 'next_due_date', 'type' => 'date-range', 'label' => 'Next due date'],
-		['field' => 'rent', 'type' => 'numeric-range', 'label' => 'Rental amount'],
+		['field' => 'tenants', 'type' => 'select2', 'label' => 'Inquilino ou interessado'],
+		['field' => 'status', 'type' => 'select2', 'label' => 'Situação'],
+		['field' => 'property', 'type' => 'select2', 'label' => 'Imóvel'],
+		['field' => 'unit', 'type' => 'select2', 'label' => 'Unidade'],
+		['field' => 'type', 'type' => 'select2', 'label' => 'Tipo de contrato'],
+		['field' => 'start_date', 'type' => 'date-range', 'label' => 'Início do contrato'],
+		['field' => 'end_date', 'type' => 'date-range', 'label' => 'Término'],
+		['field' => 'recurring_charges_frequency', 'type' => 'select2', 'label' => 'Frequência de cobrança'],
+		['field' => 'next_due_date', 'type' => 'date-range', 'label' => 'Próximo vencimento'],
+		['field' => 'rent', 'type' => 'numeric-range', 'label' => 'Valor do aluguel'],
 	];
 
 	$x->ColWidth = [60, 50, 80, 60, 40, 70, 70, 60, 70, 80, 120, 70, ];
-	$x->ColCaption = ['Applicant/ Tenant', 'Application status', 'Property', 'Unit applied for', 'Lease type', 'Total number of occupants', 'Lease period from', 'to', 'Rental amount', 'Security deposit', 'Emergency contact', 'Applicant agrees', ];
+	$x->ColCaption = ['Inquilino ou interessado', 'Situação', 'Imóvel', 'Unidade', 'Tipo de contrato', 'Número de moradores', 'Início do contrato', 'Término', 'Valor do aluguel', 'Caução', 'Contato de emergência', 'Concordância', ];
 	$x->ColFieldName = ['tenants', 'status', 'property', 'unit', 'type', 'total_number_of_occupants', 'start_date', 'end_date', 'rent', 'security_deposit', 'emergency_contact', 'agreement', ];
 	$x->ColNumber  = [2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 15, 18, ];
 

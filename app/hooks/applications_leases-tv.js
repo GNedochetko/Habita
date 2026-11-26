@@ -22,11 +22,12 @@ function massUpdateCommand_ghqe4agakj7de10gc0ba(tn, ids) {
 	massUpdateAlert(massUpdateTranslation.pleaseWait);
 
 	$j.ajax({
+                    method: 'POST',
 		url: "hooks\/ajax-mass-update-applications_leases-status-ghqe4agakj7de10gc0ba.php",
-		data: { ids: ids },
+		data: { ids: ids, csrf_token: AppGini.config.csrfToken },
 		success: function() { location.reload(); },
-		error: function() {
-			massUpdateAlert('<span class="text-danger">' + massUpdateTranslation.error + '</span>', true, 'danger');
+		error: function(xhr) {
+			massUpdateAlert('<span class="text-danger">' + $j('<div>').text((xhr.responseJSON && xhr.responseJSON.error) || massUpdateTranslation.error).html() + '</span>', true, 'danger');
 		}
 	});
 

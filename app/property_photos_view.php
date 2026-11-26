@@ -41,8 +41,8 @@
 	// Fields that can be filtered
 	$x->QueryFieldsFilters = [
 		"`property_photos`.`id`" => "ID",
-		"IF(    CHAR_LENGTH(`properties1`.`property_name`), CONCAT_WS('',   `properties1`.`property_name`), '') /* Property */" => "Property",
-		"`property_photos`.`description`" => "Description",
+		"IF(    CHAR_LENGTH(`properties1`.`property_name`), CONCAT_WS('',   `properties1`.`property_name`), '') /* Property */" => "Imóvel",
+		"`property_photos`.`description`" => "Descrição",
 	];
 
 	// Fields that can be quick searched
@@ -53,7 +53,7 @@
 	];
 
 	// Lookup fields that can be used as filterers
-	$x->filterers = ['property' => 'Property', ];
+	$x->filterers = ['property' => 'Imóvel', ];
 
 	$x->QueryFrom = "`property_photos` LEFT JOIN `properties` as properties1 ON `properties1`.`id`=`property_photos`.`property` ";
 	$x->QueryWhere = '';
@@ -80,17 +80,17 @@
 	$x->QuickSearchText = $Translation['quick search'];
 	$x->ScriptFileName = 'property_photos_view.php';
 	$x->RedirectAfterInsert = 'property_photos_view.php?SelectedID=#ID#';
-	$x->TableTitle = 'Property photos';
+	$x->TableTitle = 'Fotos do imóvel';
 	$x->TableIcon = 'resources/table_icons/camera_link.png';
 	$x->PrimaryKey = '`property_photos`.`id`';
 
 	// Filters panel
 	$x->filtersPanel = [
-		['field' => 'property', 'type' => 'select2', 'label' => 'Property'],
+		['field' => 'property', 'type' => 'select2', 'label' => 'Imóvel'],
 	];
 
 	$x->ColWidth = [150, 150, ];
-	$x->ColCaption = ['Photo', 'Description', ];
+	$x->ColCaption = ['Foto', 'Descrição', ];
 	$x->ColFieldName = ['photo', 'description', ];
 	$x->ColNumber  = [3, 4, ];
 

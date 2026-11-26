@@ -22,10 +22,10 @@
 		"`rental_owners`.`first_name`" => "first_name",
 		"`rental_owners`.`last_name`" => "last_name",
 		"`rental_owners`.`company_name`" => "company_name",
-		"if(`rental_owners`.`date_of_birth`,date_format(`rental_owners`.`date_of_birth`,'%m/%d/%Y'),'')" => "date_of_birth",
+		"if(`rental_owners`.`date_of_birth`,date_format(`rental_owners`.`date_of_birth`,'%d/%m/%Y'),'')" => "date_of_birth",
 		"`rental_owners`.`primary_email`" => "primary_email",
 		"`rental_owners`.`alternate_email`" => "alternate_email",
-		"CONCAT_WS('-', LEFT(`rental_owners`.`phone`,3), MID(`rental_owners`.`phone`,4,3), RIGHT(`rental_owners`.`phone`,4))" => "phone",
+		"`rental_owners`.`phone`" => "phone",
 		"`rental_owners`.`country`" => "country",
 		"`rental_owners`.`street`" => "street",
 		"`rental_owners`.`city`" => "city",
@@ -57,10 +57,10 @@
 		"`rental_owners`.`first_name`" => "first_name",
 		"`rental_owners`.`last_name`" => "last_name",
 		"`rental_owners`.`company_name`" => "company_name",
-		"if(`rental_owners`.`date_of_birth`,date_format(`rental_owners`.`date_of_birth`,'%m/%d/%Y'),'')" => "date_of_birth",
+		"if(`rental_owners`.`date_of_birth`,date_format(`rental_owners`.`date_of_birth`,'%d/%m/%Y'),'')" => "date_of_birth",
 		"`rental_owners`.`primary_email`" => "primary_email",
 		"`rental_owners`.`alternate_email`" => "alternate_email",
-		"CONCAT_WS('-', LEFT(`rental_owners`.`phone`,3), MID(`rental_owners`.`phone`,4,3), RIGHT(`rental_owners`.`phone`,4))" => "phone",
+		"`rental_owners`.`phone`" => "phone",
 		"`rental_owners`.`country`" => "country",
 		"`rental_owners`.`street`" => "street",
 		"`rental_owners`.`city`" => "city",
@@ -71,19 +71,19 @@
 	// Fields that can be filtered
 	$x->QueryFieldsFilters = [
 		"`rental_owners`.`id`" => "ID",
-		"`rental_owners`.`first_name`" => "First name",
-		"`rental_owners`.`last_name`" => "Last name",
-		"`rental_owners`.`company_name`" => "Company name",
-		"`rental_owners`.`date_of_birth`" => "Date of birth",
-		"`rental_owners`.`primary_email`" => "Primary email",
-		"`rental_owners`.`alternate_email`" => "Alternate email",
-		"`rental_owners`.`phone`" => "Phone",
-		"`rental_owners`.`country`" => "Country",
-		"`rental_owners`.`street`" => "Street",
-		"`rental_owners`.`city`" => "City",
-		"`rental_owners`.`state`" => "State",
-		"`rental_owners`.`zip`" => "Zip",
-		"`rental_owners`.`comments`" => "Comments",
+		"`rental_owners`.`first_name`" => "Nome",
+		"`rental_owners`.`last_name`" => "Sobrenome",
+		"`rental_owners`.`company_name`" => "Empresa",
+		"`rental_owners`.`date_of_birth`" => "Data de nascimento",
+		"`rental_owners`.`primary_email`" => "E-mail principal",
+		"`rental_owners`.`alternate_email`" => "E-mail alternativo",
+		"`rental_owners`.`phone`" => "Telefone",
+		"`rental_owners`.`country`" => "País",
+		"`rental_owners`.`street`" => "Endereço",
+		"`rental_owners`.`city`" => "Cidade",
+		"`rental_owners`.`state`" => "UF",
+		"`rental_owners`.`zip`" => "CEP",
+		"`rental_owners`.`comments`" => "Observações",
 	];
 
 	// Fields that can be quick searched
@@ -92,10 +92,10 @@
 		"`rental_owners`.`first_name`" => "first_name",
 		"`rental_owners`.`last_name`" => "last_name",
 		"`rental_owners`.`company_name`" => "company_name",
-		"if(`rental_owners`.`date_of_birth`,date_format(`rental_owners`.`date_of_birth`,'%m/%d/%Y'),'')" => "date_of_birth",
+		"if(`rental_owners`.`date_of_birth`,date_format(`rental_owners`.`date_of_birth`,'%d/%m/%Y'),'')" => "date_of_birth",
 		"`rental_owners`.`primary_email`" => "primary_email",
 		"`rental_owners`.`alternate_email`" => "alternate_email",
-		"CONCAT_WS('-', LEFT(`rental_owners`.`phone`,3), MID(`rental_owners`.`phone`,4,3), RIGHT(`rental_owners`.`phone`,4))" => "phone",
+		"`rental_owners`.`phone`" => "phone",
 		"`rental_owners`.`country`" => "country",
 		"`rental_owners`.`street`" => "street",
 		"`rental_owners`.`city`" => "city",
@@ -132,20 +132,20 @@
 	$x->QuickSearchText = $Translation['quick search'];
 	$x->ScriptFileName = 'rental_owners_view.php';
 	$x->RedirectAfterInsert = 'rental_owners_view.php?SelectedID=#ID#';
-	$x->TableTitle = 'Landlords';
+	$x->TableTitle = 'Proprietários';
 	$x->TableIcon = 'resources/table_icons/administrator.png';
 	$x->PrimaryKey = '`rental_owners`.`id`';
 
 	// Filters panel
 	$x->filtersPanel = [
-		['field' => 'date_of_birth', 'type' => 'date-range', 'label' => 'Date of birth'],
-		['field' => 'country', 'type' => 'select2', 'label' => 'Country'],
-		['field' => 'state', 'type' => 'select2', 'label' => 'State'],
-		['field' => 'zip', 'type' => 'numeric-range', 'label' => 'Zip'],
+		['field' => 'date_of_birth', 'type' => 'date-range', 'label' => 'Data de nascimento'],
+		['field' => 'country', 'type' => 'select2', 'label' => 'País'],
+		['field' => 'state', 'type' => 'select2', 'label' => 'UF'],
+		['field' => 'zip', 'type' => 'numeric-range', 'label' => 'CEP'],
 	];
 
 	$x->ColWidth = [150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 150, 100, ];
-	$x->ColCaption = ['First name', 'Last name', 'Company name', 'Primary email', 'Alternate email', 'Phone', 'Country', 'Street', 'City', 'State', 'Zip', 'Comments', 'Properties', ];
+	$x->ColCaption = ['Nome', 'Sobrenome', 'Empresa', 'E-mail principal', 'E-mail alternativo', 'Telefone', 'País', 'Endereço', 'Cidade', 'UF', 'CEP', 'Observações', 'Imóveis', ];
 	$x->ColFieldName = ['first_name', 'last_name', 'company_name', 'primary_email', 'alternate_email', 'phone', 'country', 'street', 'city', 'state', 'zip', 'comments', '%properties.owner%', ];
 	$x->ColNumber  = [2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, -1, ];
 

@@ -157,6 +157,12 @@ class DataList {
 		$update_x = Request::val('update_x');
 		$delete_x = Request::val('delete_x');
 		$SkipChecks = Request::val('confirmed');
+		if ($insert_x !== '' || $update_x !== '' || $delete_x !== '') {
+			if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_token(true)) {
+				http_response_code(403);
+				die('Sua sessão expirou. Atualize a página antes de salvar.');
+			}
+		}
 		$deselect_x = Request::val('deselect_x');
 		$addNew_x = Request::val('addNew_x');
 		$dvprint_x = Request::val('dvprint_x');
@@ -1344,6 +1350,9 @@ class DataList {
 			$this->DefaultSortField = '';
 			return;
 		}
+
+		$scope = function_exists('habita_role_scope') ? habita_role_scope($this->TableName) : null;
+		if ($scope !== null) $this->QueryWhere .= ' AND (' . $scope . ')';
 
 		$restriction = '';
 

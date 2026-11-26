@@ -10,14 +10,14 @@
 	<div class="row vspacer-md">
 		<div class="col-xs-12 children-links">
 			<button class="btn btn-default btn-lg pull-left dv-form-toggle hidden-xs" type="button" data-toggle="collapse" data-target="#properties_dv_form_container" aria-expanded="true" aria-controls="properties_dv_form_container" data-title="Hide DV"><i class="glyphicon glyphicon-chevron-up" style="line-height: 32px;"></i></button>
-			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="applications_leases_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="applications_leases_link"><img src="resources/table_icons/curriculum_vitae.png"> Applications/Leases</a>
-			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="applications_leases_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_applications_leases_link"><img src="resources/table_icons/curriculum_vitae.png"> Applications/Leases</a>
+			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="applications_leases_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="applications_leases_link"><img src="resources/table_icons/curriculum_vitae.png"> Propostas e contratos</a>
+			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="applications_leases_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_applications_leases_link"><img src="resources/table_icons/curriculum_vitae.png"> Propostas e contratos</a>
 			<input type="hidden" id="applications_leases_hclink" value="applications_leases_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>">
-			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="property_photos_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="property_photos_link"><img src="resources/table_icons/camera_link.png"> Property photos</a>
-			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="property_photos_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_property_photos_link"><img src="resources/table_icons/camera_link.png"> Property photos</a>
+			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="property_photos_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="property_photos_link"><img src="resources/table_icons/camera_link.png"> Fotos do imóvel</a>
+			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="property_photos_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_property_photos_link"><img src="resources/table_icons/camera_link.png"> Fotos do imóvel</a>
 			<input type="hidden" id="property_photos_hclink" value="property_photos_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>">
-			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="units_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="units_link"><img src="resources/table_icons/change_password.png"> Units</a>
-			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="units_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_units_link"><img src="resources/table_icons/change_password.png"> Units</a>
+			<a class="hidden-xs btn btn-default btn-lg pull-right hidden hspacer-sm vspacer-sm" href="units_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="units_link"><img src="resources/table_icons/change_password.png"> Unidades</a>
+			<a class="visible-xs btn btn-default btn-lg btn-block hidden vspacer-sm" href="units_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>" id="xs_units_link"><img src="resources/table_icons/change_password.png"> Unidades</a>
 			<input type="hidden" id="units_hclink" value="units_view.php?filterer_property=<%%URLVALUE(id)%%>&<%%EMBEDDED%%>">
 			<button class="btn btn-default btn-lg btn-block visible-xs dv-form-toggle" type="button" data-toggle="collapse" data-target="#properties_dv_form_container" aria-expanded="true" aria-controls="properties_dv_form_container"><i class="glyphicon glyphicon-chevron-up" style="line-height: 32px;"></i> <span data-translate="Hide DV"></span></button>
 			<div class="clearfix"></div>
@@ -39,10 +39,10 @@
 					</div>
 				</div>
 
-				<!-- Field: Property Name -->
+				<!-- Field: Título do imóvel -->
 				<div class="form-group properties-property_name">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="property_name">Property Name<span class="text-danger"><%%TRANSLATION(*)%%></span></label>
+					<label class="control-label col-lg-3" for="property_name">Título do imóvel<span class="text-danger"><%%TRANSLATION(*)%%></span></label>
 					<div class="col-lg-9">
 						<input maxlength="100" type="text" class="form-control" name="property_name" id="property_name" value="<%%VALUE(property_name)%%>" required>
 					</div>
@@ -51,9 +51,9 @@
 				<!-- Field: Cover photo -->
 				<div class="form-group properties-photo">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3">Cover photo <i class="glyphicon glyphicon-info-sign text-info" data-toggle="collapse" data-target="#photo-description"></i></label>
+					<label class="control-label col-lg-3">Foto de capa <i class="glyphicon glyphicon-info-sign text-info" data-toggle="collapse" data-target="#photo-description"></i></label>
 					<div class="col-lg-9">
-						<span class="help-block bspacer-xs collapse" id="photo-description"><div class="alert alert-info bspacer-xs">Maximum file size allowed: 2000 KB.<br>Allowed file types: jpg, jpeg, gif, png, webp</div></span>
+						<span class="help-block bspacer-xs collapse" id="photo-description"><div class="alert alert-info bspacer-xs">Tamanho máximo do arquivo: 2 MB.<br>Formatos permitidos: jpg, jpeg, gif, png, webp</div></span>
 						<div class="form-control-static well well-sm">
 							<div class="row" style="margin-right: 0; margin-left: 0;">
 								<div class="col-md-6" style="padding-left: 0;"><a href="<%%BASE_UPLOAD_PATH%%><%%VALUE(photo)%%>" data-lightbox="properties_dv"><img src="thumbnail.php?i=<%%VALUE(photo)%%>&t=properties&f=photo&v=dv" class="img-thumbnail" id="photo-image"></a></div>
@@ -73,7 +73,7 @@
 				<!-- Field: Type -->
 				<div class="form-group properties-type">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3">Type<span class="text-danger"><%%TRANSLATION(*)%%></span></label>
+					<label class="control-label col-lg-3">Tipo<span class="text-danger"><%%TRANSLATION(*)%%></span></label>
 					<div class="col-lg-9">
 						<%%COMBO(type)%%>
 					</div>
@@ -82,16 +82,16 @@
 				<!-- Field: Number of units -->
 				<div class="form-group properties-number_of_units">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="number_of_units">Number of units</label>
+					<label class="control-label col-lg-3" for="number_of_units">Número de unidades</label>
 					<div class="col-lg-9">
-						<input maxlength="17" type="text" class="form-control" name="number_of_units" id="number_of_units" value="<%%VALUE(number_of_units)%%>" onchange="AppGini.Validation.decimal('number_of_units', 15, 0)">
+						<input maxlength="17" type="text" class="form-control" name="number_of_units" id="number_of_units" value="<%%VALUE(number_of_units)%% readonly aria-describedby="unit-count-help"><small id="unit-count-help" class="help-block">Atualizado ao cadastrar ou remover unidades.</small>" onchange="AppGini.Validation.decimal('number_of_units', 15, 0)">
 					</div>
 				</div>
 
 				<!-- Field: Owner -->
 				<div class="form-group properties-owner">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="owner" data-parent_link="view_parent_modal">Owner</label>
+					<label class="control-label col-lg-3" for="owner" data-parent_link="view_parent_modal">Proprietário</label>
 					<div class="col-lg-9">
 						<div class="lookup-flex"><%%COMBO(owner)%%><%%PLINK(owner)%%><%%ADDNEW(rental_owners)%%></div>
 					</div>
@@ -100,7 +100,7 @@
 				<!-- Field: Country -->
 				<div class="form-group properties-country">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="country">Country</label>
+					<label class="control-label col-lg-3" for="country">País</label>
 					<div class="col-lg-9">
 						<%%COMBO(country)%%>
 					</div>
@@ -109,7 +109,7 @@
 				<!-- Field: Street -->
 				<div class="form-group properties-street">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="street">Street</label>
+					<label class="control-label col-lg-3" for="street">Endereço</label>
 					<div class="col-lg-9">
 						<input maxlength="40" type="text" class="form-control" name="street" id="street" value="<%%VALUE(street)%%>">
 					</div>
@@ -118,7 +118,7 @@
 				<!-- Field: City -->
 				<div class="form-group properties-City">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="City">City</label>
+					<label class="control-label col-lg-3" for="City">Cidade</label>
 					<div class="col-lg-9">
 						<input maxlength="40" type="text" class="form-control" name="City" id="City" value="<%%VALUE(City)%%>">
 					</div>
@@ -127,7 +127,7 @@
 				<!-- Field: State -->
 				<div class="form-group properties-State">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="State">State</label>
+					<label class="control-label col-lg-3" for="State">UF</label>
 					<div class="col-lg-9">
 						<%%COMBO(State)%%>
 					</div>
@@ -136,7 +136,7 @@
 				<!-- Field: ZIP -->
 				<div class="form-group properties-ZIP">
 					<hr class="hidden-md hidden-lg">
-					<label class="control-label col-lg-3" for="ZIP">ZIP</label>
+					<label class="control-label col-lg-3" for="ZIP">CEP</label>
 					<div class="col-lg-9">
 						<input maxlength="17" type="text" class="form-control" name="ZIP" id="ZIP" value="<%%VALUE(ZIP)%%>" onchange="AppGini.Validation.decimal('ZIP', 15, 0)">
 					</div>

@@ -75,21 +75,21 @@
 	}
 
 	function unit_photos_before_insert(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('unit_photos', $data, $args);
 	}
 
 	function unit_photos_after_insert($data, $memberInfo, &$args) {
+		habita_changed('unit_photos', $data, 'insert', $args);
 
 		return TRUE;
 	}
 
 	function unit_photos_before_update(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('unit_photos', $data, $args);
 	}
 
 	function unit_photos_after_update($data, $memberInfo, &$args) {
+		habita_changed('unit_photos', $data, 'update', $args);
 
 		return TRUE;
 	}
@@ -100,6 +100,7 @@
 	}
 
 	function unit_photos_after_delete($selectedID, $memberInfo, &$args) {
+		habita_activity('unit_photos', $selectedID, 'delete');
 
 	}
 

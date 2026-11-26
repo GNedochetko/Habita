@@ -75,31 +75,33 @@
 	}
 
 	function rental_owners_before_insert(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('rental_owners', $data, $args);
 	}
 
 	function rental_owners_after_insert($data, $memberInfo, &$args) {
+		habita_changed('rental_owners', $data, 'insert', $args);
 
 		return TRUE;
 	}
 
 	function rental_owners_before_update(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('rental_owners', $data, $args);
 	}
 
 	function rental_owners_after_update($data, $memberInfo, &$args) {
+		habita_changed('rental_owners', $data, 'update', $args);
 
 		return TRUE;
 	}
 
 	function rental_owners_before_delete($selectedID, &$skipChecks, $memberInfo, &$args) {
+		if (!habita_profile_delete_allowed('rental_owners', $selectedID, $args)) return false;
 
 		return TRUE;
 	}
 
 	function rental_owners_after_delete($selectedID, $memberInfo, &$args) {
+		habita_activity('rental_owners', $selectedID, 'delete');
 
 	}
 

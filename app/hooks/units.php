@@ -75,31 +75,34 @@
 	}
 
 	function units_before_insert(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('units', $data, $args);
 	}
 
 	function units_after_insert($data, $memberInfo, &$args) {
+		habita_changed('units', $data, 'insert', $args);
 
 		return TRUE;
 	}
 
 	function units_before_update(&$data, $memberInfo, &$args) {
-
-		return TRUE;
+		return habita_validate('units', $data, $args);
 	}
 
 	function units_after_update($data, $memberInfo, &$args) {
+		habita_changed('units', $data, 'update', $args);
 
 		return TRUE;
 	}
 
 	function units_before_delete($selectedID, &$skipChecks, $memberInfo, &$args) {
+		$GLOBALS['habita_deleted']['units'][$selectedID] = getRecord('units', $selectedID);
 
 		return TRUE;
 	}
 
 	function units_after_delete($selectedID, $memberInfo, &$args) {
+		$old = $GLOBALS['habita_deleted']['units'][$selectedID] ?? [];
+		habita_changed('units', ['selectedID' => $selectedID], 'delete', ['old_data' => $old]);
 
 	}
 
@@ -113,18 +116,18 @@
 	}
 	function units_batch_actions(&$args) {
 		/* Inserted by Mass Update on 2020-11-19 11:55:55 */
-		
+
 		/*
 		 * Q: How do I return other custom batch commands not defined in mass_update plugin?
-		 * 
-		 * A: Define your commands ABOVE the 'Inserted by Mass Update' comment above 
-		 * in an array named $custom_actions_top to display them above the commands 
+		 *
+		 * A: Define your commands ABOVE the 'Inserted by Mass Update' comment above
+		 * in an array named $custom_actions_top to display them above the commands
 		 * created by the mass_update plugin.
-		 * 
+		 *
 		 * You can also define commands in an array named $custom_actions_bottom
-		 * (also ABOVE the 'Inserted by Mass Update' comment block) to display them 
+		 * (also ABOVE the 'Inserted by Mass Update' comment block) to display them
 		 * below the commands created by the mass_update plugin.
-		 * 
+		 *
 		*/
 
 		if(!isset($custom_actions_top) || !is_array($custom_actions_top))
@@ -135,7 +138,7 @@
 
 		$command = array(
 			'02ra72cumuxuqy0sm1hq' => array(
-				'title' => "Change status",
+				'title' => "Alterar situação",
 				'function' => 'massUpdateCommand_02ra72cumuxuqy0sm1hq',
 				'icon' => 'tags'
 			),

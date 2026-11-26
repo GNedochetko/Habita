@@ -255,9 +255,9 @@ class FiltersPanel {
 		</div>
 	</div>
 	<div class="filter-date-range">
-		<input type="text" class="form-control filter-date-from filter-datepicker" placeholder="From">
+		<input type="text" class="form-control filter-date-from filter-datepicker" placeholder="De" aria-label="Data inicial">
 		<span class="filter-range-sep">&ndash;</span>
-		<input type="text" class="form-control filter-date-to filter-datepicker" placeholder="To">
+		<input type="text" class="form-control filter-date-to filter-datepicker" placeholder="Até" aria-label="Data final">
 	</div>
 </div>
 HTML;
@@ -301,9 +301,9 @@ HTML;
 		</div>
 	</div>
 	<div class="filter-datetime-range">
-		<input type="text" class="form-control filter-datetime-from filter-datetimepicker" placeholder="From">
+		<input type="text" class="form-control filter-datetime-from filter-datetimepicker" placeholder="De" aria-label="Data inicial">
 		<span class="filter-range-sep">&ndash;</span>
-		<input type="text" class="form-control filter-datetime-to filter-datetimepicker" placeholder="To">
+		<input type="text" class="form-control filter-datetime-to filter-datetimepicker" placeholder="Até" aria-label="Data final">
 	</div>
 </div>
 HTML;
@@ -355,10 +355,12 @@ HTML;
 			// display text that users see and that filters compare against.
 			$parentCaption = $lookupConfig['parent_caption'];
 			$parentFrom    = $lookupConfig['parent_from'];
+			$scope = habita_role_scope($lookupConfig['parent_table']);
 
 			$res = sql(
 				"SELECT {$parentCaption} as `__display` FROM {$parentFrom}" .
 				" WHERE {$parentCaption} IS NOT NULL AND {$parentCaption} != ''" .
+				($scope !== null ? " AND ($scope)" : '') .
 				" GROUP BY `__display`" .
 				" ORDER BY `__display`",
 				$eo
@@ -370,9 +372,11 @@ HTML;
 			}
 		} else {
 			// Plain field: query distinct values from the table column
+			$scope = habita_role_scope($tableName);
 			$res = sql(
 				"SELECT DISTINCT `{$safeField}` FROM `{$safeTable}`" .
 				" WHERE `{$safeField}` IS NOT NULL AND `{$safeField}` != ''" .
+				($scope !== null ? " AND ($scope)" : '') .
 				" ORDER BY `{$safeField}`",
 				$eo
 			);
@@ -462,10 +466,10 @@ HTML;
 
 					$sel.select2({
 						width: '100%',
-						formatNoMatches: function() { return 'No matches found'; },
+						formatNoMatches: function() { return 'Nenhum resultado encontrado.'; },
 						minimumResultsForSearch: 5,
 						maximumSelectionSize: 4,
-						placeholder: 'Select up to 4'
+						placeholder: 'Selecione até 4 opções'
 					}).on('change', function() {
 						var vals = $sel.val() || [];
 						$hidden.val(JSON.stringify(vals));

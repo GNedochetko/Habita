@@ -43,6 +43,7 @@
 /************************************************/
 
 	function configFileName() {
+		if (habita_is_azure()) return habita_storage_dir().'/config.php';
 		$tenantId = Authentication::tenantIdPadded();
 		return __DIR__ . "/config{$tenantId}.php";
 	}
@@ -165,6 +166,7 @@
 		if(!count($config_array) || !count($config_array['adminConfig']))
 			return $conf_arr_err;
 
+		$config_array = habita_config_for_disk($config_array);
 		$new_admin_config = '';
 
 		// make sure super admin username is lower case
@@ -205,6 +207,7 @@
 			return ['error' => 'Unable to write to config file', 'config' => $new_config];
 		fwrite($fp, $new_config);
 		fclose($fp);
+		@chmod(configFileName(), 0600);
 
 		// flush changes
 		config('adminConfig', true);
@@ -233,6 +236,7 @@
 			$config['dbUseCompression'] = isset($dbUseCompression) ? $dbUseCompression : false;
 			$config['adminConfig'] = $adminConfig;
 			if(empty($config['adminConfig']['baseUploadPath'])) $config['adminConfig']['baseUploadPath'] = 'images';
+			$config = habita_environment_config($config);
 		}
 
 		return (isset($config[$var]) ? $config[$var] : $defCfg[$var]);

@@ -33,8 +33,8 @@
 		"`units`.`bathroom`" => "bathroom",
 		"`units`.`features`" => "features",
 		"FORMAT(`units`.`market_rent`, 0)" => "market_rent",
-		"CONCAT('$', FORMAT(`units`.`rental_amount`, 2))" => "rental_amount",
-		"CONCAT('$', FORMAT(`units`.`deposit_amount`, 2))" => "deposit_amount",
+		"CONCAT('R$ ', FORMAT(`units`.`rental_amount`, 2, 'de_DE'))" => "rental_amount",
+		"CONCAT('R$ ', FORMAT(`units`.`deposit_amount`, 2, 'de_DE'))" => "deposit_amount",
 		"`units`.`description`" => "description",
 	];
 	// mapping incoming sort by requests to actual query fields
@@ -76,29 +76,29 @@
 		"`units`.`bathroom`" => "bathroom",
 		"`units`.`features`" => "features",
 		"FORMAT(`units`.`market_rent`, 0)" => "market_rent",
-		"CONCAT('$', FORMAT(`units`.`rental_amount`, 2))" => "rental_amount",
-		"CONCAT('$', FORMAT(`units`.`deposit_amount`, 2))" => "deposit_amount",
+		"CONCAT('R$ ', FORMAT(`units`.`rental_amount`, 2, 'de_DE'))" => "rental_amount",
+		"CONCAT('R$ ', FORMAT(`units`.`deposit_amount`, 2, 'de_DE'))" => "deposit_amount",
 		"`units`.`description`" => "description",
 	];
 	// Fields that can be filtered
 	$x->QueryFieldsFilters = [
 		"`units`.`id`" => "ID",
-		"IF(    CHAR_LENGTH(`properties1`.`property_name`), CONCAT_WS('',   `properties1`.`property_name`), '') /* Property */" => "Property",
-		"`units`.`unit_number`" => "Unit",
+		"IF(    CHAR_LENGTH(`properties1`.`property_name`), CONCAT_WS('',   `properties1`.`property_name`), '') /* Property */" => "Imóvel",
+		"`units`.`unit_number`" => "Unidade",
 		"`units`.`status`" => "Status",
-		"`units`.`size`" => "Area (sq. feet)",
-		"IF(    CHAR_LENGTH(`properties1`.`country`), CONCAT_WS('',   `properties1`.`country`), '') /* Country */" => "Country",
-		"IF(    CHAR_LENGTH(`properties1`.`street`), CONCAT_WS('',   `properties1`.`street`), '') /* Street */" => "Street",
-		"IF(    CHAR_LENGTH(`properties1`.`City`), CONCAT_WS('',   `properties1`.`City`), '') /* City */" => "City",
-		"IF(    CHAR_LENGTH(`properties1`.`State`), CONCAT_WS('',   `properties1`.`State`), '') /* State */" => "State",
-		"IF(    CHAR_LENGTH(`properties1`.`ZIP`), CONCAT_WS('',   `properties1`.`ZIP`), '') /* Postal code */" => "Postal code",
-		"`units`.`rooms`" => "Rooms",
-		"`units`.`bathroom`" => "Bathroom",
-		"`units`.`features`" => "Features",
-		"`units`.`market_rent`" => "Market rent",
-		"`units`.`rental_amount`" => "Rental amount",
-		"`units`.`deposit_amount`" => "Deposit amount",
-		"`units`.`description`" => "Description",
+		"`units`.`size`" => "Área (m²)",
+		"IF(    CHAR_LENGTH(`properties1`.`country`), CONCAT_WS('',   `properties1`.`country`), '') /* Country */" => "País",
+		"IF(    CHAR_LENGTH(`properties1`.`street`), CONCAT_WS('',   `properties1`.`street`), '') /* Street */" => "Endereço",
+		"IF(    CHAR_LENGTH(`properties1`.`City`), CONCAT_WS('',   `properties1`.`City`), '') /* City */" => "Cidade",
+		"IF(    CHAR_LENGTH(`properties1`.`State`), CONCAT_WS('',   `properties1`.`State`), '') /* State */" => "UF",
+		"IF(    CHAR_LENGTH(`properties1`.`ZIP`), CONCAT_WS('',   `properties1`.`ZIP`), '') /* Postal code */" => "CEP",
+		"`units`.`rooms`" => "Quartos",
+		"`units`.`bathroom`" => "Banheiros",
+		"`units`.`features`" => "Características",
+		"`units`.`market_rent`" => "Aluguel de mercado",
+		"`units`.`rental_amount`" => "Valor do aluguel",
+		"`units`.`deposit_amount`" => "Caução",
+		"`units`.`description`" => "Descrição",
 	];
 
 	// Fields that can be quick searched
@@ -117,13 +117,13 @@
 		"`units`.`bathroom`" => "bathroom",
 		"`units`.`features`" => "features",
 		"FORMAT(`units`.`market_rent`, 0)" => "market_rent",
-		"CONCAT('$', FORMAT(`units`.`rental_amount`, 2))" => "rental_amount",
-		"CONCAT('$', FORMAT(`units`.`deposit_amount`, 2))" => "deposit_amount",
+		"CONCAT('R$ ', FORMAT(`units`.`rental_amount`, 2, 'de_DE'))" => "rental_amount",
+		"CONCAT('R$ ', FORMAT(`units`.`deposit_amount`, 2, 'de_DE'))" => "deposit_amount",
 		"`units`.`description`" => "description",
 	];
 
 	// Lookup fields that can be used as filterers
-	$x->filterers = ['property' => 'Property', ];
+	$x->filterers = ['property' => 'Imóvel', ];
 
 	$x->QueryFrom = "`units` LEFT JOIN `properties` as properties1 ON `properties1`.`id`=`units`.`property` ";
 	$x->QueryWhere = '';
@@ -150,25 +150,25 @@
 	$x->QuickSearchText = $Translation['quick search'];
 	$x->ScriptFileName = 'units_view.php';
 	$x->RedirectAfterInsert = 'units_view.php';
-	$x->TableTitle = 'Units';
+	$x->TableTitle = 'Unidades';
 	$x->TableIcon = 'resources/table_icons/change_password.png';
 	$x->PrimaryKey = '`units`.`id`';
 
 	// Filters panel
 	$x->filtersPanel = [
-		['field' => 'property', 'type' => 'select2', 'label' => 'Property'],
+		['field' => 'property', 'type' => 'select2', 'label' => 'Imóvel'],
 		['field' => 'status', 'type' => 'select2', 'label' => 'Status'],
-		['field' => 'bathroom', 'type' => 'numeric-range', 'label' => 'Bathroom'],
-		['field' => 'features', 'type' => 'select2', 'label' => 'Features'],
-		['field' => 'market_rent', 'type' => 'numeric-range', 'label' => 'Market rent'],
-		['field' => 'rental_amount', 'type' => 'numeric-range', 'label' => 'Rental amount'],
-		['field' => 'deposit_amount', 'type' => 'numeric-range', 'label' => 'Deposit amount'],
+		['field' => 'bathroom', 'type' => 'numeric-range', 'label' => 'Banheiros'],
+		['field' => 'features', 'type' => 'select2', 'label' => 'Características'],
+		['field' => 'market_rent', 'type' => 'numeric-range', 'label' => 'Aluguel de mercado'],
+		['field' => 'rental_amount', 'type' => 'numeric-range', 'label' => 'Valor do aluguel'],
+		['field' => 'deposit_amount', 'type' => 'numeric-range', 'label' => 'Caução'],
 	];
 	$x->DefaultSortField = '2';
 	$x->DefaultSortDirection = 'asc';
 
 	$x->ColWidth = [90, 40, 60, 60, 60, 100, 55, 40, 45, 70, 150, 60, 100, 100, ];
-	$x->ColCaption = ['Property', 'Unit', 'Cover photo', 'Status', 'Area (sq. feet)', 'Street', 'City', 'State', 'Rooms', 'Bathroom', 'Features', 'Rental amount', 'Applications/Leases', 'Unit photos', ];
+	$x->ColCaption = ['Imóvel', 'Unidade', 'Foto de capa', 'Status', 'Área (m²)', 'Endereço', 'Cidade', 'UF', 'Quartos', 'Banheiros', 'Características', 'Valor do aluguel', 'Contratos e propostas', 'Fotos da unidade', ];
 	$x->ColFieldName = ['property', 'unit_number', 'photo', 'status', 'size', 'street', 'city', 'state', 'rooms', 'bathroom', 'features', 'rental_amount', '%applications_leases.unit%', '%unit_photos.unit%', ];
 	$x->ColNumber  = [2, 3, 4, 5, 6, 8, 9, 10, 12, 13, 14, 16, -1, -1, ];
 

@@ -22,9 +22,9 @@
 		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Tenant */" => "tenant",
 		"`employment_and_income_history`.`employer_name`" => "employer_name",
 		"`employment_and_income_history`.`city`" => "city",
-		"CONCAT_WS('-', LEFT(`employment_and_income_history`.`employer_phone`,3), MID(`employment_and_income_history`.`employer_phone`,4,3), RIGHT(`employment_and_income_history`.`employer_phone`,4))" => "employer_phone",
-		"if(`employment_and_income_history`.`employed_from`,date_format(`employment_and_income_history`.`employed_from`,'%m/%d/%Y'),'')" => "employed_from",
-		"if(`employment_and_income_history`.`employed_till`,date_format(`employment_and_income_history`.`employed_till`,'%m/%d/%Y'),'')" => "employed_till",
+		"`employment_and_income_history`.`employer_phone`" => "employer_phone",
+		"if(`employment_and_income_history`.`employed_from`,date_format(`employment_and_income_history`.`employed_from`,'%d/%m/%Y'),'')" => "employed_from",
+		"if(`employment_and_income_history`.`employed_till`,date_format(`employment_and_income_history`.`employed_till`,'%d/%m/%Y'),'')" => "employed_till",
 		"`employment_and_income_history`.`occupation`" => "occupation",
 		"`employment_and_income_history`.`notes`" => "notes",
 	];
@@ -47,9 +47,9 @@
 		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Tenant */" => "tenant",
 		"`employment_and_income_history`.`employer_name`" => "employer_name",
 		"`employment_and_income_history`.`city`" => "city",
-		"CONCAT_WS('-', LEFT(`employment_and_income_history`.`employer_phone`,3), MID(`employment_and_income_history`.`employer_phone`,4,3), RIGHT(`employment_and_income_history`.`employer_phone`,4))" => "employer_phone",
-		"if(`employment_and_income_history`.`employed_from`,date_format(`employment_and_income_history`.`employed_from`,'%m/%d/%Y'),'')" => "employed_from",
-		"if(`employment_and_income_history`.`employed_till`,date_format(`employment_and_income_history`.`employed_till`,'%m/%d/%Y'),'')" => "employed_till",
+		"`employment_and_income_history`.`employer_phone`" => "employer_phone",
+		"if(`employment_and_income_history`.`employed_from`,date_format(`employment_and_income_history`.`employed_from`,'%d/%m/%Y'),'')" => "employed_from",
+		"if(`employment_and_income_history`.`employed_till`,date_format(`employment_and_income_history`.`employed_till`,'%d/%m/%Y'),'')" => "employed_till",
 		"`employment_and_income_history`.`occupation`" => "occupation",
 		"`employment_and_income_history`.`notes`" => "notes",
 	];
@@ -57,13 +57,13 @@
 	$x->QueryFieldsFilters = [
 		"`employment_and_income_history`.`id`" => "ID",
 		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Tenant */" => "Tenant",
-		"`employment_and_income_history`.`employer_name`" => "Employer name",
-		"`employment_and_income_history`.`city`" => "City",
-		"`employment_and_income_history`.`employer_phone`" => "Employer phone",
-		"`employment_and_income_history`.`employed_from`" => "employed from",
-		"`employment_and_income_history`.`employed_till`" => "Employed till",
-		"`employment_and_income_history`.`occupation`" => "Occupation",
-		"`employment_and_income_history`.`notes`" => "Notes",
+		"`employment_and_income_history`.`employer_name`" => "Empregador",
+		"`employment_and_income_history`.`city`" => "Cidade",
+		"`employment_and_income_history`.`employer_phone`" => "Telefone do empregador",
+		"`employment_and_income_history`.`employed_from`" => "Início do vínculo",
+		"`employment_and_income_history`.`employed_till`" => "Fim do vínculo",
+		"`employment_and_income_history`.`occupation`" => "Profissão",
+		"`employment_and_income_history`.`notes`" => "Observações",
 	];
 
 	// Fields that can be quick searched
@@ -72,9 +72,9 @@
 		"IF(    CHAR_LENGTH(`applicants_and_tenants1`.`first_name`) || CHAR_LENGTH(`applicants_and_tenants1`.`last_name`), CONCAT_WS('',   `applicants_and_tenants1`.`first_name`, ' ', `applicants_and_tenants1`.`last_name`), '') /* Tenant */" => "tenant",
 		"`employment_and_income_history`.`employer_name`" => "employer_name",
 		"`employment_and_income_history`.`city`" => "city",
-		"CONCAT_WS('-', LEFT(`employment_and_income_history`.`employer_phone`,3), MID(`employment_and_income_history`.`employer_phone`,4,3), RIGHT(`employment_and_income_history`.`employer_phone`,4))" => "employer_phone",
-		"if(`employment_and_income_history`.`employed_from`,date_format(`employment_and_income_history`.`employed_from`,'%m/%d/%Y'),'')" => "employed_from",
-		"if(`employment_and_income_history`.`employed_till`,date_format(`employment_and_income_history`.`employed_till`,'%m/%d/%Y'),'')" => "employed_till",
+		"`employment_and_income_history`.`employer_phone`" => "employer_phone",
+		"if(`employment_and_income_history`.`employed_from`,date_format(`employment_and_income_history`.`employed_from`,'%d/%m/%Y'),'')" => "employed_from",
+		"if(`employment_and_income_history`.`employed_till`,date_format(`employment_and_income_history`.`employed_till`,'%d/%m/%Y'),'')" => "employed_till",
 		"`employment_and_income_history`.`occupation`" => "occupation",
 		"`employment_and_income_history`.`notes`" => "notes",
 	];
@@ -107,19 +107,19 @@
 	$x->QuickSearchText = $Translation['quick search'];
 	$x->ScriptFileName = 'employment_and_income_history_view.php';
 	$x->RedirectAfterInsert = 'employment_and_income_history_view.php?SelectedID=#ID#';
-	$x->TableTitle = 'Employment and income history';
+	$x->TableTitle = 'Histórico profissional';
 	$x->TableIcon = 'resources/table_icons/cash_stack.png';
 	$x->PrimaryKey = '`employment_and_income_history`.`id`';
 
 	// Filters panel
 	$x->filtersPanel = [
 		['field' => 'tenant', 'type' => 'select2', 'label' => 'Tenant'],
-		['field' => 'employed_from', 'type' => 'date-range', 'label' => 'employed from'],
-		['field' => 'employed_till', 'type' => 'date-range', 'label' => 'Employed till'],
+		['field' => 'employed_from', 'type' => 'date-range', 'label' => 'Início do vínculo'],
+		['field' => 'employed_till', 'type' => 'date-range', 'label' => 'Fim do vínculo'],
 	];
 
 	$x->ColWidth = [80, 100, 100, 80, 80, 100, 50, ];
-	$x->ColCaption = ['Employer name', 'City', 'Employer phone', 'employed from', 'Employed till', 'Occupation', 'Notes', ];
+	$x->ColCaption = ['Empregador', 'Cidade', 'Telefone do empregador', 'Início do vínculo', 'Fim do vínculo', 'Profissão', 'Observações', ];
 	$x->ColFieldName = ['employer_name', 'city', 'employer_phone', 'employed_from', 'employed_till', 'occupation', 'notes', ];
 	$x->ColNumber  = [3, 4, 5, 6, 7, 8, 9, ];
 

@@ -9,7 +9,7 @@
 		$bootstrap3d = '<link rel="stylesheet" href="' . PREPEND_PATH . 'resources/initializr/css/bootstrap-theme.css" media="screen">' . "\n";
 	}
 ?>
-<html class="no-js">
+<html class="no-js" lang="pt-BR">
 	<head>
 		<meta charset="<?php echo datalist_db_encoding; ?>">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -17,10 +17,10 @@
 		<meta name="description" content="">
 
 		<title><?php echo APP_TITLE . (isset($x->TableTitle) ? ' | ' . $x->TableTitle : ''); ?></title>
-		<link id="browser_favicon" rel="shortcut icon" href="<?= PREPEND_PATH ?>resources/images/appgini-icon.png">
+		<link id="browser_favicon" rel="shortcut icon" href="<?= PREPEND_PATH ?>habita/assets/mark.svg">
 		<?php if(!defined('APPGINI_SETUP')) { ?>
 			<link rel="manifest" href="<?= PREPEND_PATH ?>manifest.json.php">
-			<meta name="theme-color" content="#000000">
+			<meta name="theme-color" content="#237358">
 		<?php } ?>
 
 		<link rel="stylesheet" href="<?= PREPEND_PATH ?>resources/initializr/css/<?= $theme ?>.css?<?= APP_VERSION ?>">
@@ -45,6 +45,7 @@
 		<script src="<?= PREPEND_PATH ?>resources/select2/select2.min.js"></script>
 		<script src="<?= PREPEND_PATH ?>resources/timepicker/bootstrap-timepicker.min.js"></script>
 		<script src="<?= PREPEND_PATH ?>resources/datepicker/js/datepicker.packed.js"></script>
+        <script src="<?= PREPEND_PATH ?>resources/datepicker/js/lang/pt.js"></script>
 		<script src="<?= PREPEND_PATH ?>resources/bootstrap-datetimepicker/bootstrap-datetimepicker.min.js"></script>
 		<script src="<?= PREPEND_PATH ?>resources/hotkeys/jquery.hotkeys.min.js"></script>
 		<script src="<?= PREPEND_PATH ?>nicEdit.js"></script>
@@ -57,6 +58,7 @@
 					'uri' => application_uri(),
 					'googleAPIKey' => config('adminConfig')['googleAPIKey'],
 					'appTitle' => APP_TITLE,
+					'csrfToken' => csrf_token(false, true),
 				];
 			?>
 			var AppGini = AppGini || {};
@@ -80,20 +82,23 @@
 		<?php if(!defined('APPGINI_SETUP')) { ?>
 			<script src="<?= PREPEND_PATH ?>lang.js.php?<?php echo userLanguage() . userLanguageLastModified(); ?>"></script>
 		<?php } ?>
+        <script src="<?= PREPEND_PATH ?>habita/assets/locale.js?v=<?= filemtime(__DIR__ . '/habita/assets/locale.js') ?>"></script>
 		<script src="<?= PREPEND_PATH ?>common.js?<?php echo filemtime( __DIR__ . '/common.js'); ?>"></script>
 		<script src="<?= PREPEND_PATH ?>shortcuts.js?<?php echo filemtime( __DIR__ . '/shortcuts.js'); ?>"></script>
 		<?php if(isset($x->TableName) && is_file(__DIR__ . "/hooks/{$x->TableName}-tv.js") && strpos(@$x->ContentType, 'tableview') !== false) { ?>
 			<script src="<?= PREPEND_PATH ?>hooks/<?php echo $x->TableName; ?>-tv.js?<?php echo @filemtime(__DIR__ . "/hooks/{$x->TableName}-tv.js"); ?>"></script>
 		<?php } ?>
 
+		<link rel="stylesheet" href="<?= PREPEND_PATH ?>habita/assets/habita.css?v=<?= filemtime(__DIR__ . '/habita/assets/habita.css') ?>">
+		<script defer src="<?= PREPEND_PATH ?>habita/assets/habita.js?v=<?= filemtime(__DIR__ . '/habita/assets/habita.js') ?>"></script>
 	</head>
-	<body>
+	<body class="habita <?= !defined('APPGINI_SETUP') && !Authentication::isGuest() && !Request::val('Embedded') ? 'h-authenticated' : 'h-public' ?>">
 		<div class="users-area container theme-<?= $theme ?> <?= getUserThemeCompact() ?><?= BOOTSTRAP_3D_EFFECTS ? ' theme-3d' : '' ?><?= rtl(' theme-rtl') ?>">
 			<?php if(function_exists('handle_maintenance')) echo handle_maintenance(true); ?>
 
-			<?php if(function_exists('htmlUserBar')) echo htmlUserBar(); ?>
+			<?php if(function_exists('habita_shell')) habita_shell(); ?>
 
-			<?php echo VerticalNav::html(); ?>
+
 
 			<?php echo FiltersPanel::html(); ?>
 

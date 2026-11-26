@@ -6,14 +6,17 @@
 
 	$adminConfig = config('adminConfig');
 
-	$reset_expiry = 86400; // time validity of reset key in seconds
+	$reset_expiry = 86400;
+	if (Request::val('reset') || Request::val('changePassword')) {
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_token(true)) { http_response_code(403); exit('Sua sessão expirou. Atualize a página.'); }
+	} // time validity of reset key in seconds
 
 #_______________________________________________________________________________
 # Step 4: Final step; change the password
 #_______________________________________________________________________________
 	if(Request::val('changePassword') && Request::val('key')) {
-		$expiry_limit = time() - $reset_expiry - 900; // give an extra tolerence of 15 minutes
-		$res = sql("select * from membership_users where pass_reset_key='" . makeSafe(Request::val('key')) . "' and pass_reset_expiry>$expiry_limit limit 1", $eo);
+		$expiry_limit = time(); // give an extra tolerence of 15 minutes
+		$res = sql("select * from membership_users where pass_reset_key='" . makeSafe(hash('sha256', (string)Request::val('key'))) . "' and pass_reset_expiry>$expiry_limit limit 1", $eo);
 
 		if($row = db_fetch_assoc($res)) {
 			if(Request::val('newPassword') != Request::val('confirmPassword') || !Request::val('newPassword')) {
@@ -27,6 +30,11 @@
 				exit;
 			}
 
+            if ($passwordError=\Habita\Rules::passwordError((string)Request::val('newPassword'))) {
+                http_response_code(422);
+                echo '<div class="alert alert-danger" role="alert">'.habita_e($passwordError).'</div>';
+                include __DIR__.'/footer.php'; exit;
+            }
 			sql("update membership_users set passMD5='" . password_hash(Request::val('newPassword'), PASSWORD_DEFAULT) . "', pass_reset_expiry=NULL, pass_reset_key=NULL where lcase(memberID)='" . makeSafe($row['memberID'], false) . "'", $eo);
 			?>
 			<div class="row">
@@ -54,8 +62,8 @@
 #         where the member enters his new password.
 #_______________________________________________________________________________
 	if(Request::val('key')) {
-		$expiry_limit = time() - $reset_expiry;
-		$res = sql("select * from membership_users where pass_reset_key='" . makeSafe(Request::val('key')) . "' and pass_reset_expiry>$expiry_limit limit 1", $eo);
+		$expiry_limit = time();
+		$res = sql("select * from membership_users where pass_reset_key='" . makeSafe(hash('sha256', (string)Request::val('key'))) . "' and pass_reset_expiry>$expiry_limit limit 1", $eo);
 
 		if($row = db_fetch_assoc($res)) {
 			?>
@@ -63,18 +71,18 @@
 
 			<div class="row">
 				<div class="col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4">
-					<form method="post" action="membership_passwordReset.php">
+					<form method="post" action="membership_passwordReset.php"><?php echo csrf_token(); ?>
 						<div class="form-group">
 							<label for="name" class="control-label"><?php echo $Translation['username']; ?></label>
 							<p class="lead"><?php echo $row['memberID']; ?></p>
 						</div>
 						<div class="form-group">
 							<label for="newPassword" class="control-label"><?php echo $Translation['new password']; ?></label>
-							<input type="password" class="form-control" autocomplete="new-password" id="newPassword" name="newPassword" placeholder="<?php echo html_attr($Translation['new password']); ?>">
+							<input type="password" class="form-control" autocomplete="new-password" id="newPassword" name="newPassword" minlength="8" maxlength="200" placeholder="<?php echo html_attr($Translation['new password']); ?>">
 						</div>
 						<div class="form-group">
 							<label for="confirmPassword" class="control-label"><?php echo $Translation['confirm password']; ?></label>
-							<input type="password" class="form-control" autocomplete="new-password" id="confirmPassword" name="confirmPassword" placeholder="<?php echo html_attr($Translation['confirm password']); ?>">
+							<input type="password" class="form-control" autocomplete="new-password" id="confirmPassword" name="confirmPassword" minlength="8" maxlength="200" placeholder="<?php echo html_attr($Translation['confirm password']); ?>">
 						</div>
 
 						<div class="row">
@@ -124,10 +132,11 @@
 		// avoid admin password change
 		if($row && $row['memberID'] != $adminConfig['adminUsername']) {
 			// generate and store password reset key, if no valid key already exists
-			$no_valid_key = ($row['pass_reset_key'] == '' || ($row['pass_reset_key'] != '' && $row['pass_reset_expiry'] < (time() - $reset_expiry)));
-			$key = ($no_valid_key ? substr(md5(microtime() . rand(0, 100000)), -17) : $row['pass_reset_key']);
+			$no_valid_key = true;
+			$key = ($no_valid_key ? bin2hex(random_bytes(24)) : $row['pass_reset_key']);
 			$expiry = ($no_valid_key ? time() + $reset_expiry : $row['pass_reset_expiry']);
-			@db_query("UPDATE `membership_users` SET `pass_reset_key`='{$key}', `pass_reset_expiry`='{$expiry}' WHERE `memberID`='" . makeSafe($row['memberID']) . "'");
+			$stored_key = hash('sha256', $key);
+			@db_query("UPDATE `membership_users` SET `pass_reset_key`='{$stored_key}', `pass_reset_expiry`='{$expiry}' WHERE `memberID`='" . makeSafe($row['memberID']) . "'");
 
 			// determine password reset URL
 			$ResetLink = application_url("membership_passwordReset.php?key={$key}");
@@ -165,7 +174,7 @@
 
 	<div class="row">
 		<div class="col-sm-8 col-sm-offset-2 col-md-6 col-md-offset-3 col-lg-4 col-lg-offset-4">
-			<form method="post" action="membership_passwordReset.php">
+			<form method="post" action="membership_passwordReset.php"><?php echo csrf_token(); ?>
 				<div class="alert alert-info"><?php echo $Translation['password reset details']; ?></div>
 
 				<div class="form-group">
